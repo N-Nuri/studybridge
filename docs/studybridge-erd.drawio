@@ -1,214 +1,234 @@
 <mxfile host="app.diagrams.net" agent="studybridge-roadmap" version="24.0.0">
   <diagram name="StudyBridge - ERD" id="studybridge-erd">
-    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1300" math="0" shadow="0">
+    <mxGraphModel dx="1700" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1700" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="t_users" value="users" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="t_users" value="users" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="40" y="40" width="260" height="176" as="geometry" />
         </mxCell>
-        <mxCell id="t_users_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_users">
+        <mxCell id="t_users_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_users">
           <mxGeometry y="32" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_users_c1" value="email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_users">
+        <mxCell id="t_users_c1" value="email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_users">
           <mxGeometry y="56" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_users_c2" value="password_hash" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_users">
+        <mxCell id="t_users_c2" value="password_hash" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_users">
           <mxGeometry y="80" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_users_c3" value="full_name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_users">
+        <mxCell id="t_users_c3" value="full_name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_users">
           <mxGeometry y="104" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_users_c4" value="role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_users">
+        <mxCell id="t_users_c4" value="role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_users">
           <mxGeometry y="128" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_users_c5" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_users">
+        <mxCell id="t_users_c5" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_users">
           <mxGeometry y="152" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_profiles" value="tutor_profiles" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="440" y="40" width="260" height="152" as="geometry" />
+        <mxCell id="t_tutor_profiles" value="tutor_profiles" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="40" width="260" height="152" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_profiles_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_tutor_profiles">
+        <mxCell id="t_tutor_profiles_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_tutor_profiles">
           <mxGeometry y="32" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_profiles_c1" value="FK user_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_tutor_profiles">
+        <mxCell id="t_tutor_profiles_c1" value="FK user_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_tutor_profiles">
           <mxGeometry y="56" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_profiles_c2" value="bio" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_tutor_profiles">
+        <mxCell id="t_tutor_profiles_c2" value="bio" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_tutor_profiles">
           <mxGeometry y="80" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_profiles_c3" value="hourly_rate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_tutor_profiles">
+        <mxCell id="t_tutor_profiles_c3" value="hourly_rate" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_tutor_profiles">
           <mxGeometry y="104" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_profiles_c4" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_tutor_profiles">
+        <mxCell id="t_tutor_profiles_c4" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_tutor_profiles">
           <mxGeometry y="128" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_subjects" value="subjects" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="840" y="40" width="260" height="104" as="geometry" />
+        <mxCell id="t_subjects" value="subjects" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="40" width="260" height="104" as="geometry" />
         </mxCell>
-        <mxCell id="t_subjects_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_subjects">
+        <mxCell id="t_subjects_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_subjects">
           <mxGeometry y="32" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_subjects_c1" value="name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_subjects">
+        <mxCell id="t_subjects_c1" value="name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_subjects">
           <mxGeometry y="56" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_subjects_c2" value="description" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_subjects">
+        <mxCell id="t_subjects_c2" value="description" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_subjects">
           <mxGeometry y="80" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_subjects" value="tutor_subjects" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="400" width="260" height="80" as="geometry" />
+        <mxCell id="t_availabilities" value="availabilities" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="520" y="420" width="240" height="152" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_subjects_c0" value="PK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_tutor_subjects">
+        <mxCell id="t_availabilities_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_availabilities">
+          <mxGeometry y="32" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_availabilities_c1" value="FK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_availabilities">
+          <mxGeometry y="56" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_availabilities_c2" value="day_of_week" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_availabilities">
+          <mxGeometry y="80" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_availabilities_c3" value="start_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_availabilities">
+          <mxGeometry y="104" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_availabilities_c4" value="end_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_availabilities">
+          <mxGeometry y="128" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_tutor_subjects" value="tutor_subjects" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="830" y="420" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="t_tutor_subjects_c0" value="PK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_tutor_subjects">
           <mxGeometry y="32" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_tutor_subjects_c1" value="PK subject_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_tutor_subjects">
+        <mxCell id="t_tutor_subjects_c1" value="PK subject_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_tutor_subjects">
           <mxGeometry y="56" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_availabilities" value="availabilities" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="440" y="400" width="260" height="152" as="geometry" />
+        <mxCell id="t_messages" value="messages" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="820" width="220" height="152" as="geometry" />
         </mxCell>
-        <mxCell id="t_availabilities_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_availabilities">
+        <mxCell id="t_messages_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_messages">
+          <mxGeometry y="32" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_messages_c1" value="FK booking_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_messages">
+          <mxGeometry y="56" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_messages_c2" value="FK sender_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_messages">
+          <mxGeometry y="80" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_messages_c3" value="content" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_messages">
+          <mxGeometry y="104" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_messages_c4" value="sent_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_messages">
+          <mxGeometry y="128" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings" value="bookings" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="820" width="280" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_bookings">
+          <mxGeometry y="32" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c1" value="FK student_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="56" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c2" value="FK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="80" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c3" value="FK subject_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="104" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c4" value="status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="128" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c5" value="start_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="152" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c6" value="end_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="176" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bookings_c7" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_bookings">
+          <mxGeometry y="200" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews" value="reviews" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="820" width="220" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_reviews">
+          <mxGeometry y="32" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c1" value="FK booking_id (unique)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_reviews">
+          <mxGeometry y="56" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c2" value="FK student_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_reviews">
+          <mxGeometry y="80" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c3" value="FK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_reviews">
+          <mxGeometry y="104" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c4" value="rating" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_reviews">
+          <mxGeometry y="128" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c5" value="comment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_reviews">
+          <mxGeometry y="152" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reviews_c6" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_reviews">
+          <mxGeometry y="176" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_payments" value="payments" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1280" width="260" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="t_payments_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_payments">
           <mxGeometry y="32" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_availabilities_c1" value="FK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_availabilities">
+        <mxCell id="t_payments_c1" value="FK booking_id (unique)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_payments">
           <mxGeometry y="56" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_availabilities_c2" value="day_of_week" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_availabilities">
+        <mxCell id="t_payments_c2" value="amount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_payments">
           <mxGeometry y="80" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_availabilities_c3" value="start_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_availabilities">
+        <mxCell id="t_payments_c3" value="status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_payments">
           <mxGeometry y="104" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_availabilities_c4" value="end_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_availabilities">
+        <mxCell id="t_payments_c4" value="stripe_payment_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_payments">
           <mxGeometry y="128" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_bookings" value="bookings" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="840" y="400" width="260" height="224" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_bookings">
-          <mxGeometry y="32" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c1" value="FK student_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
-          <mxGeometry y="56" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c2" value="FK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
-          <mxGeometry y="80" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c3" value="FK subject_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
-          <mxGeometry y="104" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c4" value="status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
-          <mxGeometry y="128" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c5" value="start_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
+        <mxCell id="t_payments_c5" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;" vertex="1" parent="t_payments">
           <mxGeometry y="152" width="260" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="t_bookings_c6" value="end_time" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
-          <mxGeometry y="176" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bookings_c7" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_bookings">
-          <mxGeometry y="200" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_messages" value="messages" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="800" width="260" height="152" as="geometry" />
-        </mxCell>
-        <mxCell id="t_messages_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_messages">
-          <mxGeometry y="32" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_messages_c1" value="FK booking_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_messages">
-          <mxGeometry y="56" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_messages_c2" value="FK sender_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_messages">
-          <mxGeometry y="80" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_messages_c3" value="content" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_messages">
-          <mxGeometry y="104" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_messages_c4" value="sent_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_messages">
-          <mxGeometry y="128" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews" value="reviews" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="440" y="800" width="260" height="200" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_reviews">
-          <mxGeometry y="32" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c1" value="FK booking_id (unique)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_reviews">
-          <mxGeometry y="56" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c2" value="FK student_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_reviews">
-          <mxGeometry y="80" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c3" value="FK tutor_profile_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_reviews">
-          <mxGeometry y="104" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c4" value="rating" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_reviews">
-          <mxGeometry y="128" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c5" value="comment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_reviews">
-          <mxGeometry y="152" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_reviews_c6" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_reviews">
-          <mxGeometry y="176" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments" value="payments" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#E7E9E2;strokeColor=#1B2027;fontColor=#1B2027;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="840" y="800" width="260" height="176" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontStyle=4;" vertex="1" parent="t_payments">
-          <mxGeometry y="32" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments_c1" value="FK booking_id (unique)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_payments">
-          <mxGeometry y="56" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments_c2" value="amount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_payments">
-          <mxGeometry y="80" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments_c3" value="status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_payments">
-          <mxGeometry y="104" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments_c4" value="stripe_payment_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_payments">
-          <mxGeometry y="128" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="t_payments_c5" value="created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" vertex="1" parent="t_payments">
-          <mxGeometry y="152" width="260" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="re1" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERzeroToOne;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_users" target="t_tutor_profiles">
+        <mxCell id="re1" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERzeroToOne;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_users" target="t_tutor_profiles">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re2" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_availabilities">
+        <mxCell id="re2" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_availabilities">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re3" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_tutor_subjects">
+        <mxCell id="re3" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_tutor_subjects">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re4" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_subjects" target="t_tutor_subjects">
+        <mxCell id="re4" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_subjects" target="t_tutor_subjects">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re5" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_users" target="t_bookings">
+        <mxCell id="re5" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_users" target="t_bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="650" />
+              <mxPoint x="780" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re6" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_bookings">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re6" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_bookings">
+        <mxCell id="re7" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_subjects" target="t_bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1370" y="750" />
+              <mxPoint x="780" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re8" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_bookings" target="t_messages">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re7" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_subjects" target="t_bookings">
+        <mxCell id="re9" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_users" target="t_messages">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re8" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_bookings" target="t_messages">
+        <mxCell id="re10" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERzeroToOne;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_bookings" target="t_reviews">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re9" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_users" target="t_messages">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="re11" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_users" target="t_reviews">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="690" />
+              <mxPoint x="1270" y="690" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="re10" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERzeroToOne;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_bookings" target="t_reviews">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="re12" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_reviews">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="730" />
+              <mxPoint x="1270" y="730" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="re11" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_users" target="t_reviews">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="re12" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_reviews">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="re13" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERzeroToOne;endFill=0;endSize=14;strokeColor=#4B5563;fontSize=11;" edge="1" parent="1" source="t_bookings" target="t_payments">
+        <mxCell id="re13" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERzeroToOne;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_bookings" target="t_payments">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
