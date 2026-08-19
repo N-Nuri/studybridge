@@ -17,8 +17,9 @@ docker compose ps
 ```
 
 ## Trạng thái
-- [x] Tuần 1 — Khởi tạo repo, cấu trúc monorepo, user stories, môi trường DB
-- [ ] Tuần 2–3 — Backend: auth, RBAC
+- [x] Tuần 1 — Khởi tạo repo, cấu trúc monorepo, user stories, class diagram, ERD, môi trường DB
+- [x] Tuần 2 — Backend: Prisma schema, JWT auth (register/login/refresh), RBAC middleware
+- [ ] Tuần 3 — (tiếp Tuần 2–3) mở rộng backend nếu cần, hoặc chuyển sang frontend sớm
 - [ ] Tuần 4–5 — Frontend: giao diện, luồng xác thực
 - [ ] Tuần 6–8 — Hồ sơ gia sư, tìm kiếm, đặt lịch
 - [ ] Tuần 9–10 — Chat & thông báo real-time
@@ -26,5 +27,17 @@ docker compose ps
 - [ ] Tuần 12 — Đánh giá & admin dashboard
 - [ ] Tuần 13–16 — Testing, CI/CD, triển khai
 
+## Chạy backend (apps/api)
+```bash
+docker compose up -d              # bật Postgres + Redis
+cd apps/api
+npm install
+npx prisma migrate dev            # chỉ cần chạy khi đổi schema
+npm run dev                       # http://localhost:4000
+npm test                          # chạy unit test
+```
+
 ## Tài liệu
 - [User stories](docs/user-stories.md)
+- [Class diagram](docs/studybridge-class-diagram.drawio)
+- [ERD](docs/studybridge-erd.drawio)
