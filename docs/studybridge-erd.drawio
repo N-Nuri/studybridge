@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="studybridge-roadmap" version="24.0.0">
   <diagram name="StudyBridge - ERD" id="studybridge-erd">
-    <mxGraphModel dx="1700" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1700" math="0" shadow="0">
+    <mxGraphModel dx="1700" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -83,7 +83,7 @@
           <mxGeometry y="56" width="260" height="24" as="geometry" />
         </mxCell>
         <mxCell id="t_messages" value="messages" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="820" width="220" height="152" as="geometry" />
+          <mxGeometry x="40" y="1000" width="220" height="152" as="geometry" />
         </mxCell>
         <mxCell id="t_messages_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_messages">
           <mxGeometry y="32" width="220" height="24" as="geometry" />
@@ -101,7 +101,7 @@
           <mxGeometry y="128" width="220" height="24" as="geometry" />
         </mxCell>
         <mxCell id="t_bookings" value="bookings" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="640" y="820" width="280" height="224" as="geometry" />
+          <mxGeometry x="640" y="1000" width="280" height="224" as="geometry" />
         </mxCell>
         <mxCell id="t_bookings_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_bookings">
           <mxGeometry y="32" width="280" height="24" as="geometry" />
@@ -128,7 +128,7 @@
           <mxGeometry y="200" width="280" height="24" as="geometry" />
         </mxCell>
         <mxCell id="t_reviews" value="reviews" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1160" y="820" width="220" height="200" as="geometry" />
+          <mxGeometry x="1160" y="1000" width="220" height="200" as="geometry" />
         </mxCell>
         <mxCell id="t_reviews_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_reviews">
           <mxGeometry y="32" width="220" height="24" as="geometry" />
@@ -152,7 +152,7 @@
           <mxGeometry y="176" width="220" height="24" as="geometry" />
         </mxCell>
         <mxCell id="t_payments" value="payments" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="640" y="1280" width="260" height="176" as="geometry" />
+          <mxGeometry x="640" y="1460" width="260" height="176" as="geometry" />
         </mxCell>
         <mxCell id="t_payments_c0" value="PK id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;fontColor=#000000;fontStyle=4;" vertex="1" parent="t_payments">
           <mxGeometry y="32" width="260" height="24" as="geometry" />
@@ -198,8 +198,8 @@
         <mxCell id="re7" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_subjects" target="t_bookings">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1370" y="750" />
-              <mxPoint x="780" y="750" />
+              <mxPoint x="1370" y="920" />
+              <mxPoint x="780" y="920" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -215,16 +215,16 @@
         <mxCell id="re11" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_users" target="t_reviews">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="170" y="690" />
-              <mxPoint x="1270" y="690" />
+              <mxPoint x="170" y="830" />
+              <mxPoint x="1270" y="830" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="re12" style="rounded=0;html=0;startArrow=ERone;startFill=0;startSize=14;endArrow=ERmany;endFill=0;endSize=14;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="t_tutor_profiles" target="t_reviews">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="770" y="730" />
-              <mxPoint x="1270" y="730" />
+              <mxPoint x="770" y="740" />
+              <mxPoint x="1270" y="740" />
             </Array>
           </mxGeometry>
         </mxCell>
