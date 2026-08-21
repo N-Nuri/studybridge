@@ -19,7 +19,8 @@ docker compose ps
 ## Trạng thái
 - [x] Tuần 1 — Khởi tạo repo, cấu trúc monorepo, user stories, class diagram, ERD, môi trường DB
 - [x] Tuần 2 — Backend: Prisma schema, JWT auth (register/login/refresh), RBAC middleware
-- [ ] Tuần 3 — (tiếp Tuần 2–3) mở rộng backend nếu cần, hoặc chuyển sang frontend sớm
+- [x] Tuần 3 — Hồ sơ gia sư (tạo/cập nhật, gán môn dạy), danh sách môn học, tìm kiếm theo môn/giá
+- [ ] Tuần 4–5 — Frontend: Next.js, giao diện, luồng xác thực
 - [ ] Tuần 4–5 — Frontend: giao diện, luồng xác thực
 - [ ] Tuần 6–8 — Hồ sơ gia sư, tìm kiếm, đặt lịch
 - [ ] Tuần 9–10 — Chat & thông báo real-time
