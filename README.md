@@ -28,11 +28,14 @@ docker compose ps
 - [ ] Tuần 13–16 — Testing, CI/CD, triển khai
 
 ## Chạy backend (apps/api)
+
+Database mặc định dùng Postgres qua Docker (`docker compose up -d`). Nếu Docker Desktop gặp sự cố trên máy bạn, có thể dùng PostgreSQL cài trực tiếp thay thế — chỉ cần đổi `DATABASE_URL` trong `apps/api/.env` trỏ tới instance đó (tạo database tên `studybridge` trước), phần code không cần đổi gì.
+
 ```bash
-docker compose up -d              # bật Postgres + Redis
+docker compose up -d              # (tuỳ chọn) bật Postgres + Redis qua Docker
 cd apps/api
 npm install
-npx prisma migrate dev            # chỉ cần chạy khi đổi schema
+npx prisma migrate deploy         # áp dụng migration có sẵn vào DB mới
 npm run dev                       # http://localhost:4000
 npm test                          # chạy unit test
 ```
