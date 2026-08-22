@@ -20,7 +20,8 @@ docker compose ps
 - [x] Tuần 1 — Khởi tạo repo, cấu trúc monorepo, user stories, class diagram, ERD, môi trường DB
 - [x] Tuần 2 — Backend: Prisma schema, JWT auth (register/login/refresh), RBAC middleware
 - [x] Tuần 3 — Hồ sơ gia sư (tạo/cập nhật, gán môn dạy), danh sách môn học, tìm kiếm theo môn/giá
-- [ ] Tuần 4–5 — Frontend: Next.js, giao diện, luồng xác thực
+- [x] Tuần 4–5 — Frontend Next.js: đăng ký/đăng nhập/dashboard, kết nối API thật
+- [ ] Tuần 6–8 — Giao diện tìm kiếm gia sư + đặt lịch (kết nối API Tuần 3)
 - [ ] Tuần 4–5 — Frontend: giao diện, luồng xác thực
 - [ ] Tuần 6–8 — Hồ sơ gia sư, tìm kiếm, đặt lịch
 - [ ] Tuần 9–10 — Chat & thông báo real-time
@@ -39,6 +40,13 @@ npm install
 npx prisma migrate deploy         # áp dụng migration có sẵn vào DB mới
 npm run dev                       # http://localhost:4000
 npm test                          # chạy unit test
+```
+
+## Chạy frontend (apps/web)
+```bash
+cd apps/web
+npm install
+npm run dev                       # http://localhost:3000 (cần backend chạy song song ở :4000)
 ```
 
 ## Tài liệu
