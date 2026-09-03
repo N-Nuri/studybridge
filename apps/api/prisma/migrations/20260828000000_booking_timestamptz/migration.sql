@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "bookings" ALTER COLUMN "start_time" SET DATA TYPE TIMESTAMPTZ(3),
+ALTER COLUMN "end_time" SET DATA TYPE TIMESTAMPTZ(3);
+

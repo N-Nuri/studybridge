@@ -98,8 +98,8 @@ model Booking {
   tutorProfileId String        @map("tutor_profile_id")
   subjectId      String        @map("subject_id")
   status         BookingStatus @default(PENDING)
-  startTime      DateTime      @map("start_time")
-  endTime        DateTime      @map("end_time")
+  startTime      DateTime      @map("start_time") @db.Timestamptz(3)
+  endTime        DateTime      @map("end_time") @db.Timestamptz(3)
   createdAt      DateTime      @default(now()) @map("created_at")
 
   student      User         @relation("StudentBookings", fields: [studentId], references: [id])

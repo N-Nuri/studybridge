@@ -1,0 +1,157 @@
+import { prisma } from "../../lib/prisma";
+import { AppError } from "../../lib/AppError";
+import { toVnWallClock } from "../../lib/timezone";
+import { CreateBookingInput } from "./booking.validation";
+
+async function assertWithinTutorAvailability(tutorProfileId: string, start: Date, end: Date) {
+  const startClock = toVnWallClock(start);
+  const endClock = toVnWallClock(end);
+
+  if (startClock.dayOfWeek !== endClock.dayOfWeek) {
+    throw new AppError(400, "Buổi học không được kéo dài qua nửa đêm");
+  }
+
+  const slots = await prisma.availability.findMany({
+    where: { tutorProfileId, dayOfWeek: startClock.dayOfWeek },
+  });
+
+  const fits = slots.some((slot) => slot.startTime <= startClock.time && slot.endTime >= endClock.time);
+  if (!fits) {
+    throw new AppError(400, "Khung giờ này nằm ngoài giờ rảnh gia sư đã đăng ký");
+  }
+}
+
+async function assertNoConflict(tutorProfileId: string, start: Date, end: Date) {
+  // Hai khoảng [start,end) giao nhau khi: cái này bắt đầu trước khi cái kia kết thúc,
+  // và cái này kết thúc sau khi cái kia bắt đầu.
+  const conflict = await prisma.booking.findFirst({
+    where: {
+      tutorProfileId,
+      status: { in: ["PENDING", "CONFIRMED"] },
+      startTime: { lt: end },
+      endTime: { gt: start },
+    },
+  });
+  if (conflict) {
+    throw new AppError(409, "Gia sư đã có lịch khác trong khung giờ này");
+  }
+}
+
+export async function createBooking(studentId: string, input: CreateBookingInput) {
+  const start = new Date(input.startTime);
+  const end = new Date(input.endTime);
+
+  const tutorProfile = await prisma.tutorProfile.findUnique({
+    where: { id: input.tutorProfileId },
+    include: { tutorSubjects: true },
+  });
+  if (!tutorProfile) {
+    throw new AppError(404, "Tutor not found");
+  }
+  if (tutorProfile.userId === studentId) {
+    throw new AppError(400, "Bạn không thể tự đặt lịch với chính mình");
+  }
+
+  const teachesSubject = tutorProfile.tutorSubjects.some((ts) => ts.subjectId === input.subjectId);
+  if (!teachesSubject) {
+    throw new AppError(400, "Gia sư này không dạy môn học đã chọn");
+  }
+
+  await assertWithinTutorAvailability(tutorProfile.id, start, end);
+  await assertNoConflict(tutorProfile.id, start, end);
+
+  return prisma.booking.create({
+    data: {
+      studentId,
+      tutorProfileId: tutorProfile.id,
+      subjectId: input.subjectId,
+      startTime: start,
+      endTime: end,
+    },
+    include: {
+      subject: true,
+      tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
+      student: { select: { id: true, fullName: true } },
+    },
+  });
+}
+
+const bookingInclude = {
+  subject: true,
+  tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
+  student: { select: { id: true, fullName: true } },
+} as const;
+
+export async function listMyBookings(userId: string, role: "STUDENT" | "TUTOR" | "ADMIN") {
+  if (role === "TUTOR") {
+    const profile = await prisma.tutorProfile.findUnique({ where: { userId } });
+    if (!profile) return [];
+    return prisma.booking.findMany({
+      where: { tutorProfileId: profile.id },
+      include: bookingInclude,
+      orderBy: { startTime: "desc" },
+    });
+  }
+
+  return prisma.booking.findMany({
+    where: { studentId: userId },
+    include: bookingInclude,
+    orderBy: { startTime: "desc" },
+  });
+}
+
+async function getBookingOrThrow(bookingId: string) {
+  const booking = await prisma.booking.findUnique({
+    where: { id: bookingId },
+    include: { tutorProfile: true },
+  });
+  if (!booking) throw new AppError(404, "Booking not found");
+  return booking;
+}
+
+export async function confirmBooking(tutorUserId: string, bookingId: string) {
+  const booking = await getBookingOrThrow(bookingId);
+  if (booking.tutorProfile.userId !== tutorUserId) {
+    throw new AppError(403, "Đây không phải lịch dạy của bạn");
+  }
+  if (booking.status !== "PENDING") {
+    throw new AppError(400, `Không thể xác nhận booking đang ở trạng thái ${booking.status}`);
+  }
+  return prisma.booking.update({
+    where: { id: bookingId },
+    data: { status: "CONFIRMED" },
+    include: bookingInclude,
+  });
+}
+
+export async function completeBooking(tutorUserId: string, bookingId: string) {
+  const booking = await getBookingOrThrow(bookingId);
+  if (booking.tutorProfile.userId !== tutorUserId) {
+    throw new AppError(403, "Đây không phải lịch dạy của bạn");
+  }
+  if (booking.status !== "CONFIRMED") {
+    throw new AppError(400, `Không thể hoàn thành booking đang ở trạng thái ${booking.status}`);
+  }
+  return prisma.booking.update({
+    where: { id: bookingId },
+    data: { status: "COMPLETED" },
+    include: bookingInclude,
+  });
+}
+
+export async function cancelBooking(userId: string, bookingId: string) {
+  const booking = await getBookingOrThrow(bookingId);
+  const isStudent = booking.studentId === userId;
+  const isTutor = booking.tutorProfile.userId === userId;
+  if (!isStudent && !isTutor) {
+    throw new AppError(403, "Bạn không liên quan tới booking này");
+  }
+  if (booking.status === "COMPLETED" || booking.status === "CANCELLED") {
+    throw new AppError(400, `Không thể huỷ booking đang ở trạng thái ${booking.status}`);
+  }
+  return prisma.booking.update({
+    where: { id: bookingId },
+    data: { status: "CANCELLED" },
+    include: bookingInclude,
+  });
+}
