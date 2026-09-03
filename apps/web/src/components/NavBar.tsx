@@ -13,6 +13,9 @@ export function NavBar() {
           StudyBridge
         </Link>
         <nav className="flex items-center gap-4 text-sm">
+          <Link href="/tutors" className="text-slate-700 hover:text-slate-900">
+            Tìm gia sư
+          </Link>
           {isLoading ? null : user ? (
             <>
               <span className="text-slate-500">
