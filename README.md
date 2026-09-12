@@ -22,7 +22,8 @@ docker compose ps
 - [x] Tuần 3 — Hồ sơ gia sư (tạo/cập nhật, gán môn dạy), danh sách môn học, tìm kiếm theo môn/giá
 - [x] Tuần 4–5 — Frontend Next.js: đăng ký/đăng nhập/dashboard, kết nối API thật
 - [x] Tuần 6 — Giao diện tìm kiếm gia sư (lọc theo môn/giá) + trang chi tiết
-- [ ] Tuần 7–8 — Luồng đặt lịch: chọn khung giờ, xử lý múi giờ, chống trùng lịch
+- [x] Tuần 7–8 — Đặt lịch đầy đủ: hồ sơ gia sư, giờ rảnh, đặt lịch, chống trùng giờ, xác nhận/hoàn thành/huỷ
+- [ ] Tuần 9–10 — Chat & thông báo real-time (Socket.io)
 - [ ] Tuần 4–5 — Frontend: giao diện, luồng xác thực
 - [ ] Tuần 6–8 — Hồ sơ gia sư, tìm kiếm, đặt lịch
 - [ ] Tuần 9–10 — Chat & thông báo real-time
