@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, ApiError } from "@/lib/api";
 import { TutorProfile, formatVnd } from "@/lib/types";
+import { TutorBookingPanel } from "@/components/TutorBookingPanel";
 
 export default function TutorDetailPage() {
   const params = useParams<{ id: string }>();
@@ -51,14 +52,12 @@ export default function TutorDetailPage() {
 
         {tutor.bio && <p className="mt-4 text-sm text-slate-700">{tutor.bio}</p>}
 
-        <button
-          type="button"
-          disabled
-          title="Tính năng đặt lịch sẽ có ở bước tiếp theo (Tuần 7-8)"
-          className="mt-6 w-full cursor-not-allowed rounded-md bg-slate-300 px-4 py-2 text-sm font-medium text-slate-500"
-        >
-          Đặt lịch học (sắp có)
-        </button>
+        <div className="mt-6 border-t border-slate-100 pt-4">
+          <TutorBookingPanel
+            tutorProfileId={tutor.id}
+            subjects={tutor.tutorSubjects.map((ts) => ts.subject)}
+          />
+        </div>
       </div>
     </div>
   );

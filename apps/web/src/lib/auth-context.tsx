@@ -16,6 +16,7 @@ type Tokens = { accessToken: string; refreshToken: string };
 
 type AuthContextValue = {
   user: AuthUser | null;
+  accessToken: string | null;
   isLoading: boolean;
   register: (input: { email: string; password: string; fullName: string; role: "STUDENT" | "TUTOR" }) => Promise<void>;
   login: (input: { email: string; password: string }) => Promise<void>;
@@ -42,6 +43,7 @@ function writeTokens(tokens: Tokens | null) {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -53,10 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     apiFetch<{ user: { userId: string; role: Role } }>("/api/auth/me", {
       accessToken: tokens.accessToken,
     })
-      .then(async () => {
-        // /me trả về payload token (userId, role) — gọi thêm để có fullName/email đầy đủ
-        // qua chính response của login/register đã lưu kèm theo, nên ở đây chỉ cần xác nhận token còn sống.
-      })
+      .then(() => setAccessToken(tokens.accessToken))
       .catch(() => writeTokens(null))
       .finally(() => setIsLoading(false));
 
@@ -72,6 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     writeTokens({ accessToken: result.accessToken, refreshToken: result.refreshToken });
     window.localStorage.setItem("studybridge_user", JSON.stringify(result.user));
     setUser(result.user);
+    setAccessToken(result.accessToken);
   }
 
   async function login(input: { email: string; password: string }) {
@@ -82,16 +82,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     writeTokens({ accessToken: result.accessToken, refreshToken: result.refreshToken });
     window.localStorage.setItem("studybridge_user", JSON.stringify(result.user));
     setUser(result.user);
+    setAccessToken(result.accessToken);
   }
 
   function logout() {
     writeTokens(null);
     window.localStorage.removeItem("studybridge_user");
     setUser(null);
+    setAccessToken(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, register, login, logout }}>
+    <AuthContext.Provider value={{ user, accessToken, isLoading, register, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

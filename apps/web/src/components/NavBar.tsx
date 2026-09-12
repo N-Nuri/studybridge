@@ -21,6 +21,19 @@ export function NavBar() {
               <span className="text-slate-500">
                 {user.fullName} · {user.role}
               </span>
+              <Link href="/bookings" className="text-slate-700 hover:text-slate-900">
+                Lịch của tôi
+              </Link>
+              {user.role === "TUTOR" && (
+                <>
+                  <Link href="/dashboard/profile" className="text-slate-700 hover:text-slate-900">
+                    Hồ sơ gia sư
+                  </Link>
+                  <Link href="/dashboard/availability" className="text-slate-700 hover:text-slate-900">
+                    Giờ rảnh
+                  </Link>
+                </>
+              )}
               <Link href="/dashboard" className="text-slate-700 hover:text-slate-900">
                 Bảng điều khiển
               </Link>
