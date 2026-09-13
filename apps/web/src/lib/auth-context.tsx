@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { apiFetch } from "./api";
+import { disconnectSocket } from "./socket";
 
 export type Role = "STUDENT" | "TUTOR" | "ADMIN";
 
@@ -90,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.localStorage.removeItem("studybridge_user");
     setUser(null);
     setAccessToken(null);
+    disconnectSocket();
   }
 
   return (

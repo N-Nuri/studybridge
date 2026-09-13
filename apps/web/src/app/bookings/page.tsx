@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { apiFetch, ApiError } from "@/lib/api";
 import { Booking, BOOKING_STATUS_LABELS_VI, formatVnd } from "@/lib/types";
@@ -73,6 +74,12 @@ export default function MyBookingsPage() {
             </div>
 
             <div className="mt-3 flex gap-2">
+              <Link
+                href={`/bookings/${b.id}`}
+                className="rounded-md border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Nhắn tin
+              </Link>
               {user.role === "TUTOR" && b.status === "PENDING" && (
                 <button
                   onClick={() => runAction(b.id, "confirm")}

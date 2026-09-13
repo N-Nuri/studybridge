@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../lib/AppError";
 import { toVnWallClock } from "../../lib/timezone";
+import { notifyUser } from "../../realtime/notify";
 import { CreateBookingInput } from "./booking.validation";
 
 async function assertWithinTutorAvailability(tutorProfileId: string, start: Date, end: Date) {
@@ -60,7 +61,7 @@ export async function createBooking(studentId: string, input: CreateBookingInput
   await assertWithinTutorAvailability(tutorProfile.id, start, end);
   await assertNoConflict(tutorProfile.id, start, end);
 
-  return prisma.booking.create({
+  const booking = await prisma.booking.create({
     data: {
       studentId,
       tutorProfileId: tutorProfile.id,
@@ -74,6 +75,14 @@ export async function createBooking(studentId: string, input: CreateBookingInput
       student: { select: { id: true, fullName: true } },
     },
   });
+
+  notifyUser(tutorProfile.userId, {
+    type: "booking:created",
+    message: `${booking.student.fullName} vừa đặt lịch học ${booking.subject.name}`,
+    bookingId: booking.id,
+  });
+
+  return booking;
 }
 
 const bookingInclude = {
@@ -117,11 +126,17 @@ export async function confirmBooking(tutorUserId: string, bookingId: string) {
   if (booking.status !== "PENDING") {
     throw new AppError(400, `Không thể xác nhận booking đang ở trạng thái ${booking.status}`);
   }
-  return prisma.booking.update({
+  const updated = await prisma.booking.update({
     where: { id: bookingId },
     data: { status: "CONFIRMED" },
     include: bookingInclude,
   });
+  notifyUser(updated.studentId, {
+    type: "booking:confirmed",
+    message: `Lịch học ${updated.subject.name} của bạn đã được xác nhận`,
+    bookingId: updated.id,
+  });
+  return updated;
 }
 
 export async function completeBooking(tutorUserId: string, bookingId: string) {
@@ -132,11 +147,17 @@ export async function completeBooking(tutorUserId: string, bookingId: string) {
   if (booking.status !== "CONFIRMED") {
     throw new AppError(400, `Không thể hoàn thành booking đang ở trạng thái ${booking.status}`);
   }
-  return prisma.booking.update({
+  const updated = await prisma.booking.update({
     where: { id: bookingId },
     data: { status: "COMPLETED" },
     include: bookingInclude,
   });
+  notifyUser(updated.studentId, {
+    type: "booking:completed",
+    message: `Buổi học ${updated.subject.name} đã được đánh dấu hoàn thành`,
+    bookingId: updated.id,
+  });
+  return updated;
 }
 
 export async function cancelBooking(userId: string, bookingId: string) {
@@ -149,9 +170,17 @@ export async function cancelBooking(userId: string, bookingId: string) {
   if (booking.status === "COMPLETED" || booking.status === "CANCELLED") {
     throw new AppError(400, `Không thể huỷ booking đang ở trạng thái ${booking.status}`);
   }
-  return prisma.booking.update({
+  const updated = await prisma.booking.update({
     where: { id: bookingId },
     data: { status: "CANCELLED" },
     include: bookingInclude,
   });
+  // Báo cho phía còn lại, không phải người vừa bấm huỷ.
+  const otherUserId = isStudent ? booking.tutorProfile.userId : booking.studentId;
+  notifyUser(otherUserId, {
+    type: "booking:cancelled",
+    message: `Lịch học ${updated.subject.name} đã bị huỷ`,
+    bookingId: updated.id,
+  });
+  return updated;
 }

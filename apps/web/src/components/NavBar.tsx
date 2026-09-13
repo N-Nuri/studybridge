@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
+import { NotificationBell } from "./NotificationBell";
 
 export function NavBar() {
   const { user, logout, isLoading } = useAuth();
@@ -37,6 +38,7 @@ export function NavBar() {
               <Link href="/dashboard" className="text-slate-700 hover:text-slate-900">
                 Bảng điều khiển
               </Link>
+              <NotificationBell />
               <button
                 onClick={logout}
                 className="rounded-md bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-700"

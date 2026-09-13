@@ -50,6 +50,21 @@ export const DAY_LABELS_VI = [
   "Thứ 7",
 ];
 
+export type ChatMessage = {
+  id: string;
+  bookingId: string;
+  senderId: string;
+  content: string;
+  sentAt: string;
+  sender: { id: string; fullName: string };
+};
+
+export type LiveNotification = {
+  type: "booking:created" | "booking:confirmed" | "booking:cancelled" | "booking:completed" | "message:new";
+  message: string;
+  bookingId: string;
+};
+
 export const BOOKING_STATUS_LABELS_VI: Record<BookingStatus, string> = {
   PENDING: "Chờ xác nhận",
   CONFIRMED: "Đã xác nhận",

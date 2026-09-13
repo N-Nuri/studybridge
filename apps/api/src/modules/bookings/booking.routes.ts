@@ -8,6 +8,7 @@ import {
   createBookingHandler,
   listMyBookingsHandler,
 } from "./booking.controller";
+import { listMessagesHandler, sendMessageHandler } from "./message.controller";
 
 export const bookingRouter = Router();
 
@@ -20,3 +21,6 @@ bookingRouter.patch("/:id/complete", authorize("TUTOR"), asyncHandler(completeBo
 // Huỷ lịch không giới hạn theo role ở middleware — cả student lẫn tutor liên quan đều
 // được huỷ, quyền sở hữu cụ thể được service kiểm tra (xem cancelBooking).
 bookingRouter.patch("/:id/cancel", asyncHandler(cancelBookingHandler));
+
+bookingRouter.get("/:id/messages", asyncHandler(listMessagesHandler));
+bookingRouter.post("/:id/messages", asyncHandler(sendMessageHandler));
