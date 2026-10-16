@@ -91,6 +91,7 @@ const bookingInclude = {
   tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
   student: { select: { id: true, fullName: true } },
   payment: { select: { status: true, amount: true } },
+  review: { select: { rating: true } },
 } as const;
 
 export async function listMyBookings(userId: string, role: "STUDENT" | "TUTOR" | "ADMIN") {

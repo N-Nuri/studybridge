@@ -8,7 +8,8 @@ export type NotificationPayload = {
     | "booking:completed"
     | "message:new"
     | "payment:paid"
-    | "payment:refunded";
+    | "payment:refunded"
+    | "review:new";
   message: string;
   bookingId: string;
 };

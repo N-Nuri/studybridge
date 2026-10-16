@@ -7,6 +7,7 @@ import {
   searchTutorsHandler,
   upsertMyProfileHandler,
 } from "./tutor.controller";
+import { listTutorReviewsHandler } from "../reviews/review.controller";
 
 export const tutorRouter = Router();
 
@@ -16,4 +17,5 @@ tutorRouter.get("/me", authenticate, authorize("TUTOR"), asyncHandler(getMyProfi
 tutorRouter.put("/me", authenticate, authorize("TUTOR"), asyncHandler(upsertMyProfileHandler));
 
 tutorRouter.get("/", asyncHandler(searchTutorsHandler));
+tutorRouter.get("/:id/reviews", asyncHandler(listTutorReviewsHandler));
 tutorRouter.get("/:id", asyncHandler(getTutorByIdHandler));

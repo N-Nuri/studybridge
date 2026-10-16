@@ -10,6 +10,7 @@ import {
 } from "./booking.controller";
 import { listMessagesHandler, sendMessageHandler } from "./message.controller";
 import { createPaymentLinkHandler, invoiceHandler } from "../payments/payment.controller";
+import { createReviewHandler } from "../reviews/review.controller";
 
 export const bookingRouter = Router();
 
@@ -25,6 +26,7 @@ bookingRouter.patch("/:id/cancel", asyncHandler(cancelBookingHandler));
 
 bookingRouter.post("/:id/pay", authorize("STUDENT"), asyncHandler(createPaymentLinkHandler));
 bookingRouter.get("/:id/invoice", asyncHandler(invoiceHandler));
+bookingRouter.post("/:id/review", authorize("STUDENT"), asyncHandler(createReviewHandler));
 
 bookingRouter.get("/:id/messages", asyncHandler(listMessagesHandler));
 bookingRouter.post("/:id/messages", asyncHandler(sendMessageHandler));

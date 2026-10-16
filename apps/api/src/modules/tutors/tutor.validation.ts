@@ -10,6 +10,7 @@ export const searchTutorsSchema = z.object({
   subjectId: z.string().uuid().optional(),
   minPrice: z.coerce.number().nonnegative().optional(),
   maxPrice: z.coerce.number().positive().optional(),
+  minRating: z.coerce.number().min(1).max(5).optional(),
 });
 
 export type UpsertProfileInput = z.infer<typeof upsertProfileSchema>;

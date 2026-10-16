@@ -1,6 +1,12 @@
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../lib/AppError";
+import { getRatingSummaries } from "../reviews/review.service";
 import { SearchTutorsInput, UpsertProfileInput } from "./tutor.validation";
+
+async function withRatings<T extends { id: string }>(profiles: T[]) {
+  const summaries = await getRatingSummaries(profiles.map((p) => p.id));
+  return profiles.map((p) => ({ ...p, rating: summaries.get(p.id)! }));
+}
 
 const publicProfileSelect = {
   id: true,
@@ -46,7 +52,7 @@ export async function getMyProfile(userId: string) {
   if (!profile) {
     throw new AppError(404, "You have not created a tutor profile yet");
   }
-  return profile;
+  return (await withRatings([profile]))[0];
 }
 
 export async function getTutorById(id: string) {
@@ -57,12 +63,23 @@ export async function getTutorById(id: string) {
   if (!profile) {
     throw new AppError(404, "Tutor not found");
   }
-  return profile;
+  return (await withRatings([profile]))[0];
 }
 
 export async function searchTutors(filters: SearchTutorsInput) {
-  return prisma.tutorProfile.findMany({
+  // Lọc theo điểm trung bình phải tính ở tầng DB (HAVING), không lọc sau khi đã lấy hết về.
+  let ratedEnoughIds: string[] | undefined;
+  if (filters.minRating !== undefined) {
+    const rows = await prisma.review.groupBy({
+      by: ["tutorProfileId"],
+      having: { rating: { _avg: { gte: filters.minRating } } },
+    });
+    ratedEnoughIds = rows.map((r) => r.tutorProfileId);
+  }
+
+  const profiles = await prisma.tutorProfile.findMany({
     where: {
+      user: { isActive: true },
       hourlyRate: {
         gte: filters.minPrice,
         lte: filters.maxPrice,
@@ -70,8 +87,10 @@ export async function searchTutors(filters: SearchTutorsInput) {
       ...(filters.subjectId
         ? { tutorSubjects: { some: { subjectId: filters.subjectId } } }
         : {}),
+      ...(ratedEnoughIds ? { id: { in: ratedEnoughIds } } : {}),
     },
     select: publicProfileSelect,
     orderBy: { createdAt: "desc" },
   });
+  return withRatings(profiles);
 }
