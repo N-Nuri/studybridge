@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import * as paymentService from "./payment.service";
+import { getInvoicePdf } from "./invoice.service";
 
 function clientIp(req: Request): string {
   const ip = (req.ip ?? "").replace("::ffff:", "");
@@ -10,6 +11,13 @@ function clientIp(req: Request): string {
 export async function createPaymentLinkHandler(req: Request, res: Response) {
   const result = await paymentService.createPaymentLink(req.user!.userId, req.params.id, clientIp(req));
   res.status(200).json(result);
+}
+
+export async function invoiceHandler(req: Request, res: Response) {
+  const { filename, pdf } = await getInvoicePdf(req.user!.userId, req.params.id);
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader("Content-Disposition", `inline; filename="${filename}"`);
+  res.status(200).send(pdf);
 }
 
 export async function vnpayIpnHandler(req: Request, res: Response) {

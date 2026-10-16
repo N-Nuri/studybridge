@@ -8,6 +8,21 @@ export class ApiError extends Error {
   }
 }
 
+/** Tải file (PDF...) từ endpoint cần đăng nhập: thẻ <a href> không gửi kèm được header Authorization. */
+export async function downloadFile(path: string, accessToken: string, filename: string): Promise<void> {
+  const res = await fetch(`${API_URL}${path}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new ApiError(res.status, data?.message ?? "Không tải được file");
+  }
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 type ApiFetchOptions = RequestInit & { accessToken?: string };
 
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {

@@ -15,6 +15,7 @@ import {
 import { formatVnDateTime } from "@/lib/schedule";
 import { ChatBox } from "@/components/ChatBox";
 import { PayButton } from "@/components/PayButton";
+import { InvoiceButton } from "@/components/InvoiceButton";
 
 // Kết quả do backend gắn vào URL sau khi VNPay chuyển người dùng quay lại.
 function PaymentBanner() {
@@ -90,6 +91,11 @@ export default function BookingDetailPage() {
         {user.role === "STUDENT" && booking.status === "CONFIRMED" && booking.payment?.status !== "PAID" && (
           <div className="mt-3">
             <PayButton bookingId={booking.id} amountHint={String(bookingPriceVnd(booking))} />
+          </div>
+        )}
+        {booking.payment && booking.payment.status !== "PENDING" && (
+          <div className="mt-3">
+            <InvoiceButton bookingId={booking.id} />
           </div>
         )}
       </div>

@@ -24,7 +24,7 @@ docker compose ps
 - [x] Tuần 6 — Giao diện tìm kiếm gia sư (lọc theo môn/giá) + trang chi tiết
 - [x] Tuần 7–8 — Đặt lịch đầy đủ: hồ sơ gia sư, giờ rảnh, đặt lịch, chống trùng giờ, xác nhận/hoàn thành/huỷ
 - [x] Tuần 9–10 — Chat real-time theo booking + thông báo đẩy (Socket.io)
-- [x] Tuần 11 — Thanh toán VNPay (sandbox): tạo link, kiểm tra chữ ký, IPN/Return URL, hoàn tiền khi huỷ lịch (chưa làm: hoá đơn PDF)
+- [x] Tuần 11 — Thanh toán VNPay (sandbox): tạo link, kiểm tra chữ ký, IPN/Return URL, hoàn tiền khi huỷ lịch, hoá đơn PDF (pdfkit + font DejaVu để có đủ dấu tiếng Việt)
 - [ ] Tuần 4–5 — Frontend: giao diện, luồng xác thực
 - [ ] Tuần 6–8 — Hồ sơ gia sư, tìm kiếm, đặt lịch
 - [ ] Tuần 9–10 — Chat & thông báo real-time

@@ -149,6 +149,7 @@ model Payment {
   providerRef     String?       @unique @map("provider_ref")
   providerTxnNo   String?       @map("provider_txn_no")
   providerCreatedAt String?     @map("provider_created_at")
+  paidAt          DateTime?     @map("paid_at") @db.Timestamptz(3)
   createdAt       DateTime      @default(now()) @map("created_at")
 
   booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)

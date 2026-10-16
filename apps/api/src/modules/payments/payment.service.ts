@@ -86,7 +86,7 @@ export async function applyVnpayResult(query: Record<string, unknown>): Promise<
 
   const claimed = await prisma.payment.updateMany({
     where: { id: payment.id, status: "PENDING" },
-    data: { status: "PAID", providerTxnNo: String(query.vnp_TransactionNo ?? "") },
+    data: { status: "PAID", providerTxnNo: String(query.vnp_TransactionNo ?? ""), paidAt: new Date() },
   });
   if (claimed.count === 0) return { kind: "already-processed", bookingId, success: true };
 

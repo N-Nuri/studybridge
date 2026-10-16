@@ -14,6 +14,7 @@ import {
 } from "@/lib/types";
 import { formatVnDateTime } from "@/lib/schedule";
 import { PayButton } from "@/components/PayButton";
+import { InvoiceButton } from "@/components/InvoiceButton";
 
 const STATUS_STYLES: Record<Booking["status"], string> = {
   PENDING: "bg-amber-100 text-amber-700",
@@ -97,6 +98,7 @@ export default function MyBookingsPage() {
               {user.role === "STUDENT" && b.status === "CONFIRMED" && b.payment?.status !== "PAID" && (
                 <PayButton bookingId={b.id} amountHint={String(bookingPriceVnd(b))} />
               )}
+              {b.payment && b.payment.status !== "PENDING" && <InvoiceButton bookingId={b.id} />}
               {user.role === "TUTOR" && b.status === "PENDING" && (
                 <button
                   onClick={() => runAction(b.id, "confirm")}

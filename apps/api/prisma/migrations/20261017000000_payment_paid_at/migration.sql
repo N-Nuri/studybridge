@@ -1,0 +1,1 @@
+ALTER TABLE "payments" ADD COLUMN "paid_at" TIMESTAMPTZ(3);

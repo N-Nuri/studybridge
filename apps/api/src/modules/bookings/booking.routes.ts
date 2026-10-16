@@ -9,7 +9,7 @@ import {
   listMyBookingsHandler,
 } from "./booking.controller";
 import { listMessagesHandler, sendMessageHandler } from "./message.controller";
-import { createPaymentLinkHandler } from "../payments/payment.controller";
+import { createPaymentLinkHandler, invoiceHandler } from "../payments/payment.controller";
 
 export const bookingRouter = Router();
 
@@ -24,6 +24,7 @@ bookingRouter.patch("/:id/complete", authorize("TUTOR"), asyncHandler(completeBo
 bookingRouter.patch("/:id/cancel", asyncHandler(cancelBookingHandler));
 
 bookingRouter.post("/:id/pay", authorize("STUDENT"), asyncHandler(createPaymentLinkHandler));
+bookingRouter.get("/:id/invoice", asyncHandler(invoiceHandler));
 
 bookingRouter.get("/:id/messages", asyncHandler(listMessagesHandler));
 bookingRouter.post("/:id/messages", asyncHandler(sendMessageHandler));
