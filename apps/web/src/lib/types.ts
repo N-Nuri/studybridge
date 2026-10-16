@@ -29,8 +29,17 @@ export type AvailabilitySlot = {
 
 export type BookingStatus = "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
 
+export type PaymentStatus = "PENDING" | "PAID" | "REFUNDED";
+
+export const PAYMENT_STATUS_LABELS_VI: Record<PaymentStatus, string> = {
+  PENDING: "Chưa thanh toán",
+  PAID: "Đã thanh toán",
+  REFUNDED: "Đã hoàn tiền",
+};
+
 export type Booking = {
   id: string;
+  payment: { status: PaymentStatus; amount: string } | null;
   status: BookingStatus;
   startTime: string;
   endTime: string;
@@ -39,6 +48,12 @@ export type Booking = {
   student: { id: string; fullName: string };
   tutorProfile: { id: string; hourlyRate: string; user: { id: string; fullName: string } };
 };
+
+/** Cùng công thức với backend (giá giờ x số giờ, làm tròn) — chỉ để hiển thị, số tiền thật do server tính. */
+export function bookingPriceVnd(b: Booking): number {
+  const hours = (new Date(b.endTime).getTime() - new Date(b.startTime).getTime()) / 3_600_000;
+  return Math.round(Number(b.tutorProfile.hourlyRate) * hours);
+}
 
 export const DAY_LABELS_VI = [
   "Chủ nhật",
@@ -60,7 +75,14 @@ export type ChatMessage = {
 };
 
 export type LiveNotification = {
-  type: "booking:created" | "booking:confirmed" | "booking:cancelled" | "booking:completed" | "message:new";
+  type:
+    | "booking:created"
+    | "booking:confirmed"
+    | "booking:cancelled"
+    | "booking:completed"
+    | "message:new"
+    | "payment:paid"
+    | "payment:refunded";
   message: string;
   bookingId: string;
 };

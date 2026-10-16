@@ -5,8 +5,15 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { apiFetch, ApiError } from "@/lib/api";
-import { Booking, BOOKING_STATUS_LABELS_VI, formatVnd } from "@/lib/types";
+import {
+  Booking,
+  BOOKING_STATUS_LABELS_VI,
+  PAYMENT_STATUS_LABELS_VI,
+  bookingPriceVnd,
+  formatVnd,
+} from "@/lib/types";
 import { formatVnDateTime } from "@/lib/schedule";
+import { PayButton } from "@/components/PayButton";
 
 const STATUS_STYLES: Record<Booking["status"], string> = {
   PENDING: "bg-amber-100 text-amber-700",
@@ -68,9 +75,16 @@ export default function MyBookingsPage() {
                 </p>
                 <p className="text-sm text-slate-500">{formatVnd(b.tutorProfile.hourlyRate)}/giờ</p>
               </div>
-              <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLES[b.status]}`}>
-                {BOOKING_STATUS_LABELS_VI[b.status]}
-              </span>
+              <div className="flex flex-col items-end gap-1">
+                <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLES[b.status]}`}>
+                  {BOOKING_STATUS_LABELS_VI[b.status]}
+                </span>
+                {b.payment && b.payment.status !== "PENDING" && (
+                  <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                    {PAYMENT_STATUS_LABELS_VI[b.payment.status]}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="mt-3 flex gap-2">
@@ -80,6 +94,9 @@ export default function MyBookingsPage() {
               >
                 Nhắn tin
               </Link>
+              {user.role === "STUDENT" && b.status === "CONFIRMED" && b.payment?.status !== "PAID" && (
+                <PayButton bookingId={b.id} amountHint={String(bookingPriceVnd(b))} />
+              )}
               {user.role === "TUTOR" && b.status === "PENDING" && (
                 <button
                   onClick={() => runAction(b.id, "confirm")}
