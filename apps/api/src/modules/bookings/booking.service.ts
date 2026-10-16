@@ -2,6 +2,7 @@ import { prisma } from "../../lib/prisma";
 import { AppError } from "../../lib/AppError";
 import { toVnWallClock } from "../../lib/timezone";
 import { notifyUser } from "../../realtime/notify";
+import { refundIfPaid } from "../payments/payment.service";
 import { CreateBookingInput } from "./booking.validation";
 
 async function assertWithinTutorAvailability(tutorProfileId: string, start: Date, end: Date) {
@@ -89,6 +90,7 @@ const bookingInclude = {
   subject: true,
   tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
   student: { select: { id: true, fullName: true } },
+  payment: { select: { status: true, amount: true } },
 } as const;
 
 export async function listMyBookings(userId: string, role: "STUDENT" | "TUTOR" | "ADMIN") {
@@ -170,6 +172,8 @@ export async function cancelBooking(userId: string, bookingId: string) {
   if (booking.status === "COMPLETED" || booking.status === "CANCELLED") {
     throw new AppError(400, `Không thể huỷ booking đang ở trạng thái ${booking.status}`);
   }
+  // Hoàn tiền trước khi đổi trạng thái: hoàn tiền lỗi thì lịch vẫn giữ nguyên, tiền không bị "mắc kẹt".
+  await refundIfPaid(bookingId, userId);
   const updated = await prisma.booking.update({
     where: { id: bookingId },
     data: { status: "CANCELLED" },

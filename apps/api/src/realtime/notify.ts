@@ -1,7 +1,14 @@
 import { getIo } from "./io";
 
 export type NotificationPayload = {
-  type: "booking:created" | "booking:confirmed" | "booking:cancelled" | "booking:completed" | "message:new";
+  type:
+    | "booking:created"
+    | "booking:confirmed"
+    | "booking:cancelled"
+    | "booking:completed"
+    | "message:new"
+    | "payment:paid"
+    | "payment:refunded";
   message: string;
   bookingId: string;
 };

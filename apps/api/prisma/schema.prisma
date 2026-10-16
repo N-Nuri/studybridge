@@ -146,7 +146,9 @@ model Payment {
   bookingId       String        @unique @map("booking_id")
   amount          Decimal       @db.Decimal(10, 2)
   status          PaymentStatus @default(PENDING)
-  stripePaymentId String?       @map("stripe_payment_id")
+  providerRef     String?       @unique @map("provider_ref")
+  providerTxnNo   String?       @map("provider_txn_no")
+  providerCreatedAt String?     @map("provider_created_at")
   createdAt       DateTime      @default(now()) @map("created_at")
 
   booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)

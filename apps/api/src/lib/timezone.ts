@@ -13,6 +13,13 @@ export type VnWallClock = {
   time: string;
 };
 
+/** "yyyyMMddHHmmss" theo giờ Việt Nam — định dạng ngày giờ mà VNPay yêu cầu. */
+export function formatVnTimestamp(utcInstant: Date): string {
+  const s = new Date(utcInstant.getTime() + VN_OFFSET_MINUTES * 60 * 1000);
+  const p = (n: number, w = 2) => String(n).padStart(w, "0");
+  return `${s.getUTCFullYear()}${p(s.getUTCMonth() + 1)}${p(s.getUTCDate())}${p(s.getUTCHours())}${p(s.getUTCMinutes())}${p(s.getUTCSeconds())}`;
+}
+
 export function toVnWallClock(utcInstant: Date): VnWallClock {
   const shifted = new Date(utcInstant.getTime() + VN_OFFSET_MINUTES * 60 * 1000);
   const hh = String(shifted.getUTCHours()).padStart(2, "0");

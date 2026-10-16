@@ -6,6 +6,7 @@ import { subjectRouter } from "./modules/subjects/subject.routes";
 import { tutorRouter } from "./modules/tutors/tutor.routes";
 import { availabilityRouter } from "./modules/availability/availability.routes";
 import { bookingRouter } from "./modules/bookings/booking.routes";
+import { paymentRouter } from "./modules/payments/payment.routes";
 
 export function createApp() {
   const app = express();
@@ -19,6 +20,7 @@ export function createApp() {
   app.use("/api/tutors", tutorRouter);
   app.use("/api/tutors", availabilityRouter);
   app.use("/api/bookings", bookingRouter);
+  app.use("/api/payments", paymentRouter);
 
   app.use(errorHandler);
 
