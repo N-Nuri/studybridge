@@ -15,6 +15,8 @@ import {
 import { formatVnDateTime } from "@/lib/schedule";
 import { PayButton } from "@/components/PayButton";
 import { InvoiceButton } from "@/components/InvoiceButton";
+import { ReviewForm } from "@/components/ReviewForm";
+import { Stars } from "@/components/Stars";
 
 const STATUS_STYLES: Record<Booking["status"], string> = {
   PENDING: "bg-amber-100 text-amber-700",
@@ -28,6 +30,7 @@ export default function MyBookingsPage() {
   const router = useRouter();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [reviewingId, setReviewingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isLoading && !user) router.replace("/login");
@@ -88,7 +91,7 @@ export default function MyBookingsPage() {
               </div>
             </div>
 
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <Link
                 href={`/bookings/${b.id}`}
                 className="rounded-md border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
@@ -123,7 +126,29 @@ export default function MyBookingsPage() {
                   Huỷ
                 </button>
               )}
+              {user.role === "STUDENT" && b.status === "COMPLETED" && !b.review && (
+                <button
+                  onClick={() => setReviewingId(reviewingId === b.id ? null : b.id)}
+                  className="rounded-md bg-slate-900 px-3 py-1 text-xs font-medium text-white hover:bg-slate-700"
+                >
+                  Đánh giá
+                </button>
+              )}
+              {b.review && (
+                <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                  Bạn đã đánh giá <Stars value={b.review.rating} />
+                </span>
+              )}
             </div>
+            {reviewingId === b.id && (
+              <ReviewForm
+                bookingId={b.id}
+                onDone={() => {
+                  setReviewingId(null);
+                  if (accessToken) load(accessToken);
+                }}
+              />
+            )}
           </li>
         ))}
       </ul>

@@ -29,7 +29,7 @@ docker compose ps
 - [ ] Tuần 6–8 — Hồ sơ gia sư, tìm kiếm, đặt lịch
 - [ ] Tuần 9–10 — Chat & thông báo real-time
 - [ ] Tuần 11 — Thanh toán (Stripe)
-- [ ] Tuần 12 — Đánh giá & admin dashboard
+- [x] Tuần 12 — Đánh giá sao sau buổi học (điểm trung bình, lọc theo điểm), admin dashboard (thống kê, biểu đồ 14 ngày, quản lý và khoá người dùng)
 - [ ] Tuần 13–16 — Testing, CI/CD, triển khai
 
 ## Chạy backend (apps/api)

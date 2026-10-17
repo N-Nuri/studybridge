@@ -57,7 +57,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       accessToken: tokens.accessToken,
     })
       .then(() => setAccessToken(tokens.accessToken))
-      .catch(() => writeTokens(null))
+      .catch(() => {
+        // Token hết hạn hoặc tài khoản bị khoá: xoá cả user đã cache, không chỉ token,
+        // nếu không giao diện vẫn hiển thị như đang đăng nhập.
+        writeTokens(null);
+        window.localStorage.removeItem("studybridge_user");
+        setUser(null);
+      })
       .finally(() => setIsLoading(false));
 
     const cachedUser = window.localStorage.getItem("studybridge_user");

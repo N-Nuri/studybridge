@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Subject, TutorProfile, formatVnd } from "@/lib/types";
+import { RatingBadge } from "@/components/Stars";
 
 export default function TutorSearchPage() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -14,6 +15,7 @@ export default function TutorSearchPage() {
   const [subjectId, setSubjectId] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [minRating, setMinRating] = useState("");
 
   useEffect(() => {
     apiFetch<{ subjects: Subject[] }>("/api/subjects").then((res) => setSubjects(res.subjects));
@@ -26,6 +28,7 @@ export default function TutorSearchPage() {
     if (subjectId) params.set("subjectId", subjectId);
     if (minPrice) params.set("minPrice", minPrice);
     if (maxPrice) params.set("maxPrice", maxPrice);
+    if (minRating) params.set("minRating", minRating);
 
     try {
       const res = await apiFetch<{ tutors: TutorProfile[] }>(`/api/tutors?${params.toString()}`);
@@ -86,6 +89,19 @@ export default function TutorSearchPage() {
             className="mt-1 w-32 rounded-md border border-slate-300 px-3 py-1.5 text-sm"
           />
         </div>
+        <div>
+          <label className="block text-xs font-medium text-slate-500">Điểm tối thiểu</label>
+          <select
+            value={minRating}
+            onChange={(e) => setMinRating(e.target.value)}
+            className="mt-1 rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+          >
+            <option value="">Tất cả</option>
+            <option value="4.5">Từ 4,5 sao</option>
+            <option value="4">Từ 4 sao</option>
+            <option value="3">Từ 3 sao</option>
+          </select>
+        </div>
         <button
           type="submit"
           className="rounded-md bg-slate-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-slate-700"
@@ -111,6 +127,9 @@ export default function TutorSearchPage() {
               <div className="flex items-baseline justify-between">
                 <span className="font-semibold text-slate-900">{tutor.user.fullName}</span>
                 <span className="text-sm text-slate-600">{formatVnd(tutor.hourlyRate)}/giờ</span>
+              </div>
+              <div className="mt-0.5">
+                <RatingBadge summary={tutor.rating} />
               </div>
               {tutor.bio && <p className="mt-1 line-clamp-2 text-sm text-slate-500">{tutor.bio}</p>}
               <div className="mt-2 flex flex-wrap gap-1.5">

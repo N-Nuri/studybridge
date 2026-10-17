@@ -4,6 +4,8 @@ export type Subject = {
   description: string | null;
 };
 
+export type RatingSummary = { average: number | null; count: number };
+
 export type TutorProfile = {
   id: string;
   bio: string | null;
@@ -11,6 +13,32 @@ export type TutorProfile = {
   createdAt: string;
   user: { id: string; fullName: string };
   tutorSubjects: { subject: Subject }[];
+  rating: RatingSummary;
+};
+
+export type Review = {
+  id: string;
+  rating: number;
+  comment: string | null;
+  createdAt: string;
+  student: { id: string; fullName: string };
+};
+
+export type AdminStats = {
+  users: { total: number; byRole: Record<string, number> };
+  bookings: { total: number; byStatus: Record<string, number> };
+  revenue: { paidAmount: number; paidCount: number; refundedAmount: number; refundedCount: number };
+  reviews: RatingSummary;
+  series: { day: string; bookings: number; revenue: number }[];
+};
+
+export type AdminUser = {
+  id: string;
+  email: string;
+  fullName: string;
+  role: "STUDENT" | "TUTOR" | "ADMIN";
+  isActive: boolean;
+  createdAt: string;
 };
 
 export function formatVnd(amount: string | number): string {
@@ -40,6 +68,7 @@ export const PAYMENT_STATUS_LABELS_VI: Record<PaymentStatus, string> = {
 export type Booking = {
   id: string;
   payment: { status: PaymentStatus; amount: string } | null;
+  review: { rating: number } | null;
   status: BookingStatus;
   startTime: string;
   endTime: string;
@@ -82,7 +111,8 @@ export type LiveNotification = {
     | "booking:completed"
     | "message:new"
     | "payment:paid"
-    | "payment:refunded";
+    | "payment:refunded"
+    | "review:new";
   message: string;
   bookingId: string;
 };

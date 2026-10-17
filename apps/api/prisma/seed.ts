@@ -24,15 +24,13 @@ async function main() {
   // nên tạo qua seed, lấy thông tin từ biến môi trường thay vì viết cứng mật khẩu trong code.
   const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
+    // .env là nguồn sự thật của tài khoản admin: chạy lại seed sẽ đặt lại mật khẩu theo .env
+    // (nếu không, sửa ADMIN_PASSWORD rồi seed lại sẽ không có tác dụng với tài khoản đã tồn tại).
     await prisma.user.upsert({
       where: { email: ADMIN_EMAIL },
-      update: { role: "ADMIN", isActive: true },
-      create: {
-        email: ADMIN_EMAIL,
-        passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10),
-        fullName: "Quản trị viên",
-        role: "ADMIN",
-      },
+      update: { role: "ADMIN", isActive: true, passwordHash },
+      create: { email: ADMIN_EMAIL, passwordHash, fullName: "Quản trị viên", role: "ADMIN" },
     });
     console.log(`Seeded admin account ${ADMIN_EMAIL}`);
   } else {
