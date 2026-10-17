@@ -22,13 +22,15 @@ export function createSocketServer(httpServer: HttpServer): Server {
 
   // Middleware xác thực: chạy 1 lần lúc client kết nối, không phải cho từng sự kiện —
   // khác với authenticate() middleware của Express chạy lại mỗi request.
-  io.use((socket, next) => {
+  io.use(async (socket, next) => {
     const token = socket.handshake.auth?.token;
     if (typeof token !== "string") {
       return next(new Error("Missing token"));
     }
     try {
       const payload = verifyAccessToken(token);
+      const account = await prisma.user.findUnique({ where: { id: payload.userId }, select: { isActive: true } });
+      if (!account?.isActive) return next(new Error("Account is deactivated"));
       (socket.data as { user: SocketUser }).user = payload;
       next();
     } catch {

@@ -47,6 +47,10 @@ export async function login(input: LoginInput) {
   if (!passwordMatches) {
     throw new AppError(401, "Invalid email or password");
   }
+  // Kiểm tra sau khi mật khẩu đúng: người lạ đoán email không biết được tài khoản nào đang bị khoá.
+  if (!user.isActive) {
+    throw new AppError(403, "Tài khoản của bạn đã bị khoá. Vui lòng liên hệ quản trị viên.");
+  }
 
   return {
     user: { id: user.id, email: user.email, fullName: user.fullName, role: user.role },
@@ -65,6 +69,9 @@ export async function refresh(refreshToken: string) {
   const user = await prisma.user.findUnique({ where: { id: payload.userId } });
   if (!user) {
     throw new AppError(401, "User no longer exists");
+  }
+  if (!user.isActive) {
+    throw new AppError(403, "Tài khoản của bạn đã bị khoá. Vui lòng liên hệ quản trị viên.");
   }
 
   return issueTokens(user);

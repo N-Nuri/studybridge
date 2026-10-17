@@ -45,10 +45,13 @@ export async function createBooking(studentId: string, input: CreateBookingInput
 
   const tutorProfile = await prisma.tutorProfile.findUnique({
     where: { id: input.tutorProfileId },
-    include: { tutorSubjects: true },
+    include: { tutorSubjects: true, user: { select: { isActive: true } } },
   });
   if (!tutorProfile) {
     throw new AppError(404, "Tutor not found");
+  }
+  if (!tutorProfile.user.isActive) {
+    throw new AppError(400, "Gia sư này hiện không nhận lịch");
   }
   if (tutorProfile.userId === studentId) {
     throw new AppError(400, "Bạn không thể tự đặt lịch với chính mình");

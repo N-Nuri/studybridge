@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 import { prisma } from "../src/lib/prisma";
 
 const subjects = [
@@ -18,6 +19,25 @@ async function main() {
     });
   }
   console.log(`Seeded ${subjects.length} subjects`);
+
+  // Tài khoản ADMIN không đăng ký công khai được (API /register chỉ nhận STUDENT/TUTOR),
+  // nên tạo qua seed, lấy thông tin từ biến môi trường thay vì viết cứng mật khẩu trong code.
+  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    await prisma.user.upsert({
+      where: { email: ADMIN_EMAIL },
+      update: { role: "ADMIN", isActive: true },
+      create: {
+        email: ADMIN_EMAIL,
+        passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10),
+        fullName: "Quản trị viên",
+        role: "ADMIN",
+      },
+    });
+    console.log(`Seeded admin account ${ADMIN_EMAIL}`);
+  } else {
+    console.log("ADMIN_EMAIL / ADMIN_PASSWORD not set, skipping admin account");
+  }
 }
 
 main()
