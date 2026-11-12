@@ -95,16 +95,16 @@
           <mxGeometry height="94" width="220" y="34" as="geometry" />
         </mxCell>
         <mxCell id="Payment" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;" value="Payment" vertex="1">
-          <mxGeometry height="188" width="260" x="970" y="1720" as="geometry" />
+          <mxGeometry height="242" width="260" x="970" y="1720" as="geometry" />
         </mxCell>
-        <mxCell id="Payment_attr" parent="Payment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=12;fontColor=#000000;" value="- paymentID: Long&#xa;- amount: BigDecimal&#xa;- status: PaymentStatus&#xa;- stripePaymentID: String" vertex="1">
-          <mxGeometry height="94" width="260" y="34" as="geometry" />
+        <mxCell id="Payment_attr" parent="Payment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=12;fontColor=#000000;" value="- paymentID: Long&#xa;- amount: BigDecimal&#xa;- status: PaymentStatus&#xa;- providerRef: String&#xa;- providerTxnNo: String&#xa;- paidAt: DateTime" vertex="1">
+          <mxGeometry height="148" width="260" y="34" as="geometry" />
         </mxCell>
         <mxCell id="Payment_sep" parent="Payment" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="6" width="260" y="128" as="geometry" />
+          <mxGeometry height="6" width="260" y="182" as="geometry" />
         </mxCell>
         <mxCell id="Payment_meth" parent="Payment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=12;fontColor=#000000;" value="+ charge()&#xa;+ refund()" vertex="1">
-          <mxGeometry height="54" width="260" y="134" as="geometry" />
+          <mxGeometry height="54" width="260" y="188" as="geometry" />
         </mxCell>
         <mxCell id="BookingStatus" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=46;horizontalStack=1;resizeParent=1;resizeParentMax=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;&lt;enumeration&gt;&gt;&#xa;BookingStatus" vertex="1">
           <mxGeometry height="140" width="200" x="1300" y="1720" as="geometry" />
