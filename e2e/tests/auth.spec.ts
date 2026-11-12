@@ -1,0 +1,39 @@
+import { test, expect } from "@playwright/test";
+import { API, PASSWORD, loginViaUi, uniqueEmail } from "./helpers";
+
+test("đăng ký học viên mới rồi vào thẳng dashboard", async ({ page }) => {
+  const email = uniqueEmail("student");
+  await page.goto("/register");
+  await page.locator('input[name="fullName"]').fill("Học viên E2E");
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(PASSWORD);
+  await page.getByRole("button", { name: "Đăng ký" }).click();
+
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page.getByRole("heading", { name: "Xin chào, Học viên E2E" })).toBeVisible();
+});
+
+test("đăng nhập sai mật khẩu hiện lỗi và ở lại trang đăng nhập", async ({ page }) => {
+  await page.goto("/login");
+  await page.locator('input[name="email"]').fill("khong.ton.tai@studybridge.dev");
+  await page.locator('input[name="password"]').fill("sai-mat-khau");
+  await page.getByRole("button", { name: "Đăng nhập" }).click();
+
+  await expect(page.getByText("Invalid email or password")).toBeVisible();
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("trang cần đăng nhập đẩy người chưa đăng nhập về /login", async ({ page }) => {
+  await page.goto("/bookings");
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("đăng ký rồi đăng nhập lại bằng chính tài khoản đó", async ({ page, request }) => {
+  const email = uniqueEmail("relogin");
+  const res = await request.post(`${API}/api/auth/register`, {
+    data: { email, password: PASSWORD, fullName: "Người quay lại", role: "STUDENT" },
+  });
+  expect(res.status()).toBe(201);
+  await loginViaUi(page, email, PASSWORD);
+  await expect(page.getByRole("heading", { name: "Xin chào, Người quay lại" })).toBeVisible();
+});
