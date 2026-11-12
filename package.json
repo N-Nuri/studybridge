@@ -2,11 +2,15 @@
   "name": "studybridge",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "e2e"
   ],
   "scripts": {
     "dev:api": "npm run dev --workspace apps/api",
-    "dev:web": "npm run dev --workspace apps/web"
+    "dev:web": "npm run dev --workspace apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "test:api": "npm test -w apps/api",
+    "test:e2e": "npm test -w e2e"
   },
   "overrides": {
     "react": "^19.2.8",
