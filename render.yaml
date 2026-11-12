@@ -1,0 +1,50 @@
+# Render Blueprint: tạo database + API + web chỉ với 1 file.
+# Dashboard Render -> New -> Blueprint -> chọn repo này. Xem hướng dẫn trong docs/deploy.md.
+databases:
+  - name: studybridge-db
+    plan: free
+    databaseName: studybridge
+    user: studybridge
+
+services:
+  - type: web
+    name: studybridge-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: studybridge-db, property: connectionString }
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        value: https://studybridge-web.onrender.com
+      - key: API_PUBLIC_URL
+        value: https://studybridge-api.onrender.com
+      # Các biến dưới đây phải điền tay trong Dashboard (sync: false = không lưu vào git)
+      - key: VNPAY_TMN_CODE
+        sync: false
+      - key: VNPAY_HASH_SECRET
+        sync: false
+      - key: VNPAY_PAY_URL
+        value: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+      - key: VNPAY_API_URL
+        value: https://sandbox.vnpayment.vn/merchant_webapi/api/transaction
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    name: studybridge-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://studybridge-api.onrender.com
