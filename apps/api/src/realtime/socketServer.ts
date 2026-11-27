@@ -1,5 +1,6 @@
 import type { Server as HttpServer } from "http";
 import { Server, Socket } from "socket.io";
+import { getWebOrigins } from "../lib/config";
 import { verifyAccessToken } from "../lib/jwt";
 import { prisma } from "../lib/prisma";
 import { setIo } from "./io";
@@ -17,7 +18,7 @@ async function isBookingParticipant(bookingId: string, userId: string): Promise<
 
 export function createSocketServer(httpServer: HttpServer): Server {
   const io = new Server(httpServer, {
-    cors: { origin: process.env.WEB_ORIGIN ?? "http://localhost:3000" },
+    cors: { origin: getWebOrigins() },
   });
 
   // Middleware xác thực: chạy 1 lần lúc client kết nối, không phải cho từng sự kiện —

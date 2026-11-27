@@ -41,6 +41,13 @@ e2e       Playwright
 - Monorepo npm workspaces, một `package-lock.json` chung.
 - Sơ đồ: [ERD](docs/studybridge-erd.drawio) · [Class diagram](docs/studybridge-class-diagram.drawio) (mở bằng [diagrams.net](https://app.diagrams.net)) · [User stories](docs/user-stories.md)
 
+### Bảo mật
+
+- `helmet` cho các HTTP header an toàn; CORS (REST và Socket.io) chỉ nhận origin liệt kê trong `WEB_ORIGIN`.
+- Production (`NODE_ENV=production`) không khởi động nếu JWT secret thiếu, là giá trị mẫu, ngắn hơn 32 ký tự hoặc hai secret trùng nhau.
+- Giới hạn theo IP cho đăng nhập (10 lần **sai** / 15 phút), đăng ký và làm mới token. Bật ở production, hoặc đặt `RATE_LIMIT=on`.
+- Mật khẩu băm bằng bcrypt; không đăng ký công khai được tài khoản ADMIN.
+
 ### Quyết định kỹ thuật đáng chú ý
 
 - **Múi giờ:** lịch học lưu `timestamptz`, giờ rảnh tính theo UTC+7 cố định (Việt Nam không có giờ mùa hè). Truy vấn thống kê phải đổi múi giờ đúng cho từng cột (`created_at` là timestamp không múi giờ, `paid_at` là `timestamptz`), có test khoá lại.
@@ -73,7 +80,7 @@ npm run dev:web                 # http://localhost:3000
 ## Kiểm thử
 
 ```bash
-npm run test:api                # 69 test Jest + supertest trên PostgreSQL thật
+npm run test:api                # 84 test Jest + supertest trên PostgreSQL thật
 npm run test:e2e                # 8 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
 ```
 
@@ -96,5 +103,5 @@ Các tuần 1–12 (nền tảng, xác thực, hồ sơ gia sư, tìm kiếm, đ
 - Chưa có quên mật khẩu hoặc email xác nhận.
 - Thông báo real-time không lưu vào database (chỉ đẩy khi đang online); tin nhắn chat thì có lưu.
 - Danh sách tìm kiếm, tin nhắn và lịch chưa phân trang.
-- Chưa giới hạn tốc độ đăng nhập; CORS đang mở cho mọi nguồn; JWT secret có giá trị mặc định khi thiếu biến môi trường (khi deploy phải đặt biến thật, `render.yaml` đã tự sinh).
+- Bộ đếm rate limit nằm trong bộ nhớ của tiến trình, chỉ đúng khi chạy 1 instance.
 - Thanh toán chỉ là VNPay **sandbox**.

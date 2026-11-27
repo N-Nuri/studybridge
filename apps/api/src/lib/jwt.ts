@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
+import { getJwtSecrets } from "./config";
 
-const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET ?? "dev-access-secret";
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET ?? "dev-refresh-secret";
+// Đọc ngay lúc nạp module: ở production, secret thiếu/yếu làm API dừng lúc khởi động
+const { access: ACCESS_SECRET, refresh: REFRESH_SECRET } = getJwtSecrets();
 
 const ACCESS_TOKEN_TTL = "15m";
 const REFRESH_TOKEN_TTL = "7d";

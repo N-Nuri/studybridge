@@ -1,3 +1,4 @@
+import { getWebOrigins } from "../../lib/config";
 import type { Request, Response } from "express";
 import * as paymentService from "./payment.service";
 import { getInvoicePdf } from "./invoice.service";
@@ -25,7 +26,8 @@ export async function vnpayIpnHandler(req: Request, res: Response) {
 }
 
 export async function vnpayReturnHandler(req: Request, res: Response) {
-  const web = process.env.WEB_ORIGIN ?? "http://localhost:3000";
+  // WEB_ORIGIN có thể liệt kê nhiều origin; origin đầu tiên là trang chính để chuyển hướng về
+  const web = getWebOrigins()[0];
   // Trên máy local VNPay không gọi được IPN (không có URL công khai), nên Return URL cũng áp dụng
   // kết quả đã kiểm tra chữ ký — idempotent nên không xung đột với IPN khi deploy thật.
   const outcome = await paymentService.applyVnpayResult(req.query);
