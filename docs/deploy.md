@@ -19,18 +19,18 @@ Hai service dùng chung một Dockerfile mỗi bên (`apps/api/Dockerfile`, `app
 
 1. Đẩy repo lên GitHub (xoá mọi nhánh sao lưu trước khi push nếu có).
 2. Render → **New → Blueprint** → chọn repo. Render đọc `render.yaml` và tạo 3 thứ: database, API, web.
-3. Điền các biến đánh dấu `sync: false` cho service `studybridge-api`:
+3. Điền các biến đánh dấu `sync: false` cho service `n-nuri-studybridge-api`:
    | Biến | Giá trị |
    |---|---|
    | `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET` | lấy từ email sandbox của VNPay |
    | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | tài khoản quản trị. Đặt mật khẩu mạnh, **không** dùng giá trị dev |
 4. `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` do Render tự sinh (`generateValue: true`), không cần điền.
 5. Mỗi lần API khởi động, container chạy `prisma migrate deploy` rồi `prisma db seed` (tạo môn học và tài khoản admin), sau đó mới mở cổng.
-6. Kiểm tra: `https://studybridge-api.onrender.com/health` trả `{"status":"ok"}`, rồi mở web và đăng nhập bằng tài khoản admin.
+6. Kiểm tra: `https://n-nuri-studybridge-api.onrender.com/health` trả `{"status":"ok"}`, rồi mở web và đăng nhập bằng tài khoản admin.
 
 ## Đổi tên service
 
-`render.yaml` đang giả định tên `studybridge-api` và `studybridge-web`. Nếu Render báo tên đã có người dùng, đổi tên rồi sửa **3 chỗ** cho khớp:
+`render.yaml` đang giả định tên `n-nuri-studybridge-api` và `n-nuri-studybridge-web` (tên `studybridge-api` và `studybridge-web` đã có người khác dùng trên Render). Nếu Render báo tên đã có người dùng, đổi tên rồi sửa **3 chỗ** cho khớp:
 `WEB_ORIGIN`, `API_PUBLIC_URL` (của API) và `NEXT_PUBLIC_API_URL` (của web).
 `NEXT_PUBLIC_API_URL` được Next.js nhúng vào JavaScript lúc **build**, nên sau khi đổi phải deploy lại web.
 
