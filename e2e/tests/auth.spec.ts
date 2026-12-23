@@ -37,3 +37,13 @@ test("đăng ký rồi đăng nhập lại bằng chính tài khoản đó", asy
   await loginViaUi(page, email, PASSWORD);
   await expect(page.getByRole("heading", { name: "Xin chào, Người quay lại" })).toBeVisible();
 });
+
+test("form đăng ký báo lỗi ngay trên trình duyệt khi dữ liệu chưa hợp lệ", async ({ page }) => {
+  await page.goto("/register");
+  await page.locator('input[name="password"]').fill("123");
+  await page.getByRole("button", { name: "Đăng ký" }).click();
+
+  await expect(page.getByText("Vui lòng nhập họ tên")).toBeVisible();
+  await expect(page.getByText("Mật khẩu tối thiểu 8 ký tự")).toBeVisible();
+  await expect(page).toHaveURL(/\/register/);
+});
