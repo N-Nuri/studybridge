@@ -110,7 +110,7 @@ export default function MyBookingsPage() {
                   Xác nhận
                 </button>
               )}
-              {user.role === "TUTOR" && b.status === "CONFIRMED" && (
+              {user.role === "TUTOR" && b.status === "CONFIRMED" && new Date(b.endTime) <= new Date() && (
                 <button
                   onClick={() => runAction(b.id, "complete")}
                   className="rounded-md bg-slate-900 px-3 py-1 text-xs font-medium text-white hover:bg-slate-700"
@@ -136,7 +136,7 @@ export default function MyBookingsPage() {
               )}
               {b.review && (
                 <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                  Bạn đã đánh giá <Stars value={b.review.rating} />
+                  {user.role === "STUDENT" ? "Bạn đã đánh giá" : "Học viên đánh giá"} <Stars value={b.review.rating} />
                 </span>
               )}
             </div>

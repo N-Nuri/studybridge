@@ -27,6 +27,16 @@ function vnTime(dayOffset: number, hour: number, minute = 0): Date {
   return new Date(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate() + dayOffset, hour - 7, minute));
 }
 
+/** Hóa đơn cần mã giao dịch; thanh toán demo không đi qua VNPay nên lấy mã tham chiếu "DEMO-..." làm mã. */
+export async function repairDemoPayments() {
+  const payments = await prisma.payment.findMany({
+    where: { providerRef: { startsWith: "DEMO-" }, providerTxnNo: null },
+  });
+  for (const p of payments) {
+    await prisma.payment.update({ where: { id: p.id }, data: { providerTxnNo: p.providerRef } });
+  }
+}
+
 export async function seedDemo(password: string) {
   if (password.length < 8) {
     console.log("DEMO_PASSWORD ngắn hơn 8 ký tự, bỏ qua dữ liệu demo");
@@ -34,6 +44,7 @@ export async function seedDemo(password: string) {
   }
   if (await prisma.user.findUnique({ where: { email: email(tutors[0].key) } })) {
     console.log("Demo data already present, skipping");
+    await repairDemoPayments(); // sửa dữ liệu demo đã tạo từ bản cũ
     return;
   }
   const passwordHash = await bcrypt.hash(password, 10);
@@ -131,5 +142,6 @@ export async function seedDemo(password: string) {
     },
     { timeout: 60000 },
   );
+  await repairDemoPayments();
   console.log(`Seeded demo data: ${tutors.length} tutors, ${students.length} students`);
 }

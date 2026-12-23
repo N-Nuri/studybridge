@@ -21,7 +21,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Xin chào, {user.fullName}</h1>
-      <dl className="grid grid-cols-[100px_1fr] gap-y-2 text-sm">
+      <dl className="grid grid-cols-[100px_minmax(0,1fr)] gap-y-2 break-words text-sm">
         <dt className="text-slate-500">Email</dt>
         <dd>{user.email}</dd>
         <dt className="text-slate-500">Vai trò</dt>

@@ -12,6 +12,18 @@ async function getOwnTutorProfileOrThrow(userId: string) {
 
 export async function createForMe(userId: string, input: CreateAvailabilityInput) {
   const profile = await getOwnTutorProfileOrThrow(userId);
+  // Giờ là chuỗi "HH:mm" nên so sánh chuỗi đúng thứ tự thời gian; hai khung chạm mép nhau không tính là trùng.
+  const overlapping = await prisma.availability.findFirst({
+    where: {
+      tutorProfileId: profile.id,
+      dayOfWeek: input.dayOfWeek,
+      startTime: { lt: input.endTime },
+      endTime: { gt: input.startTime },
+    },
+  });
+  if (overlapping) {
+    throw new AppError(409, "Khung giờ này trùng với khung đã có");
+  }
   return prisma.availability.create({
     data: {
       tutorProfileId: profile.id,

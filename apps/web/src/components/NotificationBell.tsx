@@ -38,7 +38,7 @@ export function NotificationBell() {
   if (!accessToken) return null;
 
   return (
-    <div className="relative">
+    <div className="sm:relative">
       <button
         type="button"
         onClick={toggle}
@@ -54,7 +54,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-10 mt-2 w-72 rounded-md border border-slate-200 bg-white shadow-lg">
+        <div className="absolute inset-x-4 top-full z-10 whitespace-normal rounded-md border border-slate-200 bg-white shadow-lg sm:inset-x-auto sm:right-0 sm:mt-2 sm:w-72">
           {items.length === 0 ? (
             <p className="p-3 text-sm text-slate-400">Chưa có thông báo nào.</p>
           ) : (

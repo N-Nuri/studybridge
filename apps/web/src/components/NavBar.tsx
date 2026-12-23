@@ -9,17 +9,17 @@ export function NavBar() {
 
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
+      <div className="relative mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4">
         <Link href="/" className="text-lg font-semibold text-slate-900">
           StudyBridge
         </Link>
-        <nav className="flex items-center gap-4 text-sm">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 whitespace-nowrap text-sm">
           <Link href="/tutors" className="text-slate-700 hover:text-slate-900">
             Tìm gia sư
           </Link>
           {isLoading ? null : user ? (
             <>
-              <span className="text-slate-500">
+              <span className="max-w-[14rem] truncate text-slate-500">
                 {user.fullName} · {user.role}
               </span>
               {user.role === "ADMIN" ? (

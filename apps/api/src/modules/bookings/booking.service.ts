@@ -153,6 +153,9 @@ export async function completeBooking(tutorUserId: string, bookingId: string) {
   if (booking.status !== "CONFIRMED") {
     throw new AppError(400, `Không thể hoàn thành booking đang ở trạng thái ${booking.status}`);
   }
+  if (booking.endTime > new Date()) {
+    throw new AppError(400, "Chưa thể hoàn thành buổi học chưa kết thúc");
+  }
   const updated = await prisma.booking.update({
     where: { id: bookingId },
     data: { status: "COMPLETED" },

@@ -44,6 +44,20 @@ describe("availability.service", () => {
     expect(slots[0].startTime).toBe("09:00");
   });
 
+  it("rejects a slot that overlaps one on the same day, but allows touching or other days", async () => {
+    const add = (dayOfWeek: number, startTime: string, endTime: string) =>
+      availabilityService.createForMe(otherTutorUserId, { dayOfWeek, startTime, endTime });
+    await add(4, "18:00", "21:00");
+
+    for (const [start, end] of [["18:00", "20:00"], ["17:00", "19:00"], ["20:00", "22:00"], ["17:00", "22:00"]]) {
+      await expect(add(4, start, end)).rejects.toThrow("Khung giờ này trùng với khung đã có");
+    }
+    await add(4, "21:00", "22:00");
+    await add(4, "16:00", "18:00");
+    await add(5, "18:00", "21:00");
+    expect(await availabilityService.listMine(otherTutorUserId)).toHaveLength(4);
+  });
+
   it("prevents a tutor from deleting another tutor's slot", async () => {
     const slots = await availabilityService.listMine(tutorUserId);
     await expect(availabilityService.deleteMine(otherTutorUserId, slots[0].id)).rejects.toThrow(

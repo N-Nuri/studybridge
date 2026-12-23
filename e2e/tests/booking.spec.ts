@@ -32,6 +32,8 @@ test("học viên đặt lịch, gia sư xác nhận, học viên thấy trạng
   await expect(tutorPage.getByText("Học viên đặt lịch")).toBeVisible();
   await tutorPage.getByRole("button", { name: "Xác nhận", exact: true }).click();
   await expect(tutorPage.getByText("Đã xác nhận")).toBeVisible();
+  // Buổi học chưa diễn ra nên chưa được đánh dấu hoàn thành.
+  await expect(tutorPage.getByRole("button", { name: "Đánh dấu hoàn thành" })).toHaveCount(0);
 
   // --- Học viên tải lại: thấy lịch đã được xác nhận và có nút thanh toán ---
   await student.reload();

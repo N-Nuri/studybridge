@@ -111,6 +111,20 @@ describe("booking.service", () => {
     expect(booking.status).toBe("PENDING");
   });
 
+  it("rejects completing a session that has not ended yet", async () => {
+    const booking = await bookingService.createBooking(studentUserId, {
+      tutorProfileId,
+      subjectId,
+      startTime: vnIso("20:00"),
+      endTime: vnIso("21:00"),
+    });
+    await bookingService.confirmBooking(tutorUserId, booking.id);
+
+    await expect(bookingService.completeBooking(tutorUserId, booking.id)).rejects.toThrow(
+      "Chưa thể hoàn thành buổi học chưa kết thúc"
+    );
+  });
+
   it("lets the tutor confirm their own booking, then complete it", async () => {
     const bookings = await bookingService.listMyBookings(tutorUserId, "TUTOR");
     const pending = bookings.find((b) => b.status === "PENDING")!;
@@ -118,6 +132,11 @@ describe("booking.service", () => {
     const confirmed = await bookingService.confirmBooking(tutorUserId, pending.id);
     expect(confirmed.status).toBe("CONFIRMED");
 
+    // Chỉ hoàn thành được buổi đã kết thúc: lùi buổi học về quá khứ.
+    await prisma.booking.update({
+      where: { id: pending.id },
+      data: { startTime: new Date("2020-06-10T11:00:00Z"), endTime: new Date("2020-06-10T12:00:00Z") },
+    });
     const completed = await bookingService.completeBooking(tutorUserId, pending.id);
     expect(completed.status).toBe("COMPLETED");
   });

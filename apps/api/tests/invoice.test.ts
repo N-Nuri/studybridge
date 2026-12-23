@@ -4,6 +4,7 @@ import { prisma } from "../src/lib/prisma";
 import { AppError } from "../src/lib/AppError";
 import { buildInvoicePdf, InvoiceData } from "../src/modules/payments/invoice.pdf";
 import { getInvoicePdf } from "../src/modules/payments/invoice.service";
+import { repairDemoPayments } from "../prisma/seed-demo";
 
 const sample: InvoiceData = {
   invoiceNo: "SB-20301010-ABCD1234",
@@ -109,5 +110,21 @@ describe("getInvoicePdf", () => {
     const b = await booking("2032-02-02T11:00:00.000Z", { status: "REFUNDED", paid: true });
     const { pdf } = await getInvoicePdf(studentId, b.id);
     expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  it("lets demo payments print an invoice, without touching other incomplete payments", async () => {
+    const demo = await booking("2030-07-01T11:00:00.000Z");
+    const real = await booking("2030-07-02T11:00:00.000Z");
+    for (const [bookingId, providerRef] of [[demo.id, "DEMO-test-invoice"], [real.id, "inv-no-txn"]]) {
+      await prisma.payment.create({
+        data: { bookingId, amount: 100000, status: "PAID", providerRef, paidAt: new Date() },
+      });
+    }
+
+    await repairDemoPayments();
+
+    const { pdf } = await getInvoicePdf(studentId, demo.id);
+    expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+    await expect(getInvoicePdf(studentId, real.id)).rejects.toMatchObject({ statusCode: 404 });
   });
 });
