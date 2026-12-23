@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../src/lib/prisma";
+import { seedDemo } from "./seed-demo";
 
 const subjects = [
   { name: "Toán học", description: "Đại số, hình học, giải tích" },
@@ -36,6 +37,8 @@ async function main() {
   } else {
     console.log("ADMIN_EMAIL / ADMIN_PASSWORD not set, skipping admin account");
   }
+
+  if (process.env.DEMO_PASSWORD) await seedDemo(process.env.DEMO_PASSWORD);
 }
 
 main()

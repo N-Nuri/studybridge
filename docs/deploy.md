@@ -24,6 +24,7 @@ Hai service dùng chung một Dockerfile mỗi bên (`apps/api/Dockerfile`, `app
    |---|---|
    | `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET` | lấy từ email sandbox của VNPay |
    | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | tài khoản quản trị. Đặt mật khẩu mạnh, **không** dùng giá trị dev |
+   Muốn có sẵn dữ liệu demo thì điền thêm `DEMO_PASSWORD` (từ 8 ký tự): seed tạo 5 gia sư, 3 học viên và vài buổi học. Đăng nhập thử bằng `minhanh@studybridge.demo` (gia sư) hoặc `hocvien1@studybridge.demo` (học viên).
 4. `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` do Render tự sinh (`generateValue: true`), không cần điền.
 5. Mỗi lần API khởi động, container chạy `prisma migrate deploy` rồi `prisma db seed` (tạo môn học và tài khoản admin), sau đó mới mở cổng.
 6. Kiểm tra: `https://n-nuri-studybridge-api.onrender.com/health` trả `{"status":"ok"}`, rồi mở web và đăng nhập bằng tài khoản admin.

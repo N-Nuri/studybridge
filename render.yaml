@@ -38,6 +38,9 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+      # Tùy chọn: đặt thì seed thêm gia sư, học viên và buổi học mẫu, dùng chung mật khẩu này (từ 8 ký tự)
+      - key: DEMO_PASSWORD
+        sync: false
 
   - type: web
     name: n-nuri-studybridge-web
