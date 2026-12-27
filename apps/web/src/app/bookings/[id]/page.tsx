@@ -4,12 +4,14 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, ApiError } from "@/lib/api";
 import {
   Booking,
   BOOKING_STATUS_LABELS_VI,
   PAYMENT_STATUS_LABELS_VI,
   bookingPriceVnd,
+  bookingRate,
+  canPay,
   formatVnd,
 } from "@/lib/types";
 import { formatVnDateTime } from "@/lib/schedule";
@@ -22,6 +24,13 @@ function PaymentBanner() {
   const result = useSearchParams().get("payment");
   if (result === "success") {
     return <p className="rounded-md bg-emerald-50 p-3 text-sm text-emerald-700">Thanh toán thành công.</p>;
+  }
+  if (result === "refunded") {
+    return (
+      <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-700">
+        Lịch học này đã bị huỷ nên số tiền vừa thanh toán được hoàn lại.
+      </p>
+    );
   }
   if (result === "failed") {
     return (
@@ -38,6 +47,7 @@ export default function BookingDetailPage() {
   const { user, accessToken, isLoading } = useAuth();
   const router = useRouter();
   const [booking, setBooking] = useState<Booking | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isLoading && !user) router.replace("/login");
@@ -45,12 +55,26 @@ export default function BookingDetailPage() {
 
   useEffect(() => {
     if (!accessToken) return;
-    apiFetch<{ bookings: Booking[] }>("/api/bookings/me", { accessToken }).then((res) => {
-      setBooking(res.bookings.find((b) => b.id === params.id) ?? null);
-    });
+    apiFetch<{ bookings: Booking[] }>("/api/bookings/me", { accessToken })
+      .then((res) => {
+        const found = res.bookings.find((b) => b.id === params.id) ?? null;
+        setBooking(found);
+        setLoadError(found ? null : "Không tìm thấy lịch học này.");
+      })
+      .catch((err) => setLoadError(err instanceof ApiError ? err.message : "Không tải được lịch học"));
   }, [accessToken, params.id]);
 
   if (isLoading || !user) return null;
+  if (loadError) {
+    return (
+      <div className="space-y-3">
+        <p className="text-red-600">{loadError}</p>
+        <Link href="/bookings" className="text-sm text-slate-500 hover:text-slate-900">
+          ← Quay lại Lịch của tôi
+        </Link>
+      </div>
+    );
+  }
   if (!booking) return <p className="text-slate-500">Đang tải...</p>;
 
   return (
@@ -75,7 +99,7 @@ export default function BookingDetailPage() {
             <p className="text-sm text-slate-500">
               {formatVnDateTime(booking.startTime)} – {formatVnDateTime(booking.endTime)}
             </p>
-            <p className="text-sm text-slate-500">{formatVnd(booking.tutorProfile.hourlyRate)}/giờ</p>
+            <p className="text-sm text-slate-500">{formatVnd(bookingRate(booking))}/giờ</p>
           </div>
           <div className="flex flex-col items-end gap-1">
             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
@@ -88,7 +112,7 @@ export default function BookingDetailPage() {
             )}
           </div>
         </div>
-        {user.role === "STUDENT" && booking.status === "CONFIRMED" && booking.payment?.status !== "PAID" && (
+        {user.role === "STUDENT" && canPay(booking) && (
           <div className="mt-3">
             <PayButton bookingId={booking.id} amountHint={String(bookingPriceVnd(booking))} />
           </div>

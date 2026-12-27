@@ -20,7 +20,7 @@ Bản chạy công khai: https://n-nuri-studybridge-web.onrender.com (gói miễ
 | Tài khoản | Đăng ký/đăng nhập JWT (access 15 phút + refresh 7 ngày), phân quyền STUDENT / TUTOR / ADMIN, khoá tài khoản có hiệu lực ngay |
 | Gia sư | Hồ sơ, môn dạy, giá theo giờ, giờ rảnh lặp theo tuần (giờ Việt Nam) |
 | Tìm kiếm | Lọc theo môn, khoảng giá, điểm đánh giá tối thiểu; điểm trung bình tính bằng một truy vấn `groupBy` cho cả trang |
-| Đặt lịch | Chống trùng giờ, máy trạng thái PENDING → CONFIRMED → COMPLETED / CANCELLED |
+| Đặt lịch | Chống trùng giờ kể cả khi đặt cùng lúc, giá chốt lúc đặt, máy trạng thái PENDING → CONFIRMED → COMPLETED / CANCELLED |
 | Real-time | Chat theo từng lịch học và thông báo đẩy qua Socket.io (xác thực JWT ngay lúc bắt tay) |
 | Thanh toán | VNPay sandbox: ký HMAC-SHA512, Return URL + IPN dùng chung một hàm idempotent, hoàn tiền khi huỷ lịch đã trả |
 | Hoá đơn | PDF tạo bằng pdfkit, nhúng font DejaVu để hiển thị đủ dấu tiếng Việt |
@@ -89,8 +89,8 @@ npm run dev:web                 # http://localhost:3000
 ## Kiểm thử
 
 ```bash
-npm run test:api                # 89 test Jest + supertest trên PostgreSQL thật
-npm run test:e2e                # 10 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
+npm run test:api                # 106 test Jest + supertest trên PostgreSQL thật
+npm run test:e2e                # 14 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
 ```
 
 E2E dùng Microsoft Edge có sẵn (trên CI là Google Chrome), không tải trình duyệt riêng. Có thể đổi bằng biến `E2E_BROWSER`.
@@ -104,11 +104,12 @@ E2E dùng Microsoft Edge có sẵn (trên CI là Google Chrome), không tải tr
 
 ## Trạng thái
 
-Các tuần 1–12 (nền tảng, xác thực, hồ sơ gia sư, tìm kiếm, đặt lịch, real-time, thanh toán, đánh giá, quản trị) đã xong và có test. Tuần 13–16 (E2E, CI, Docker, tài liệu) đã có phần mã và cấu hình; **chưa deploy bản chạy công khai**.
+Các tuần 1–12 (nền tảng, xác thực, hồ sơ gia sư, tìm kiếm, đặt lịch, real-time, thanh toán, đánh giá, quản trị) đã xong và có test. Tuần 13–16 (E2E, CI, Docker, tài liệu) đã có phần mã và cấu hình; bản chạy công khai ở mục [Dùng thử](#dùng-thử).
 
 ### Giới hạn đã biết
 
-- Frontend lưu refresh token nhưng chưa tự làm mới access token, nên phiên đăng nhập hết hạn sau 15 phút.
+- Khoá chống đặt trùng giờ và chống hoàn tiền hai lần nằm trong bộ nhớ của tiến trình, chỉ đúng khi chạy 1 instance.
+- Nếu người dùng trả hai lần qua hai link VNPay, giao dịch thừa chỉ được ghi vào log, phải hoàn tay.
 - Chưa có quên mật khẩu hoặc email xác nhận.
 - Thông báo real-time không lưu vào database (chỉ đẩy khi đang online); tin nhắn chat thì có lưu.
 - Danh sách tìm kiếm, tin nhắn và lịch chưa phân trang.

@@ -73,15 +73,26 @@ export type Booking = {
   startTime: string;
   endTime: string;
   createdAt: string;
+  /** Giá mỗi giờ chốt lúc đặt */
+  hourlyRate: string | null;
   subject: Subject;
   student: { id: string; fullName: string };
   tutorProfile: { id: string; hourlyRate: string; user: { id: string; fullName: string } };
 };
 
 /** Cùng công thức với backend (giá giờ x số giờ, làm tròn) — chỉ để hiển thị, số tiền thật do server tính. */
+export function bookingRate(b: Booking): string {
+  return b.hourlyRate ?? b.tutorProfile.hourlyRate;
+}
+
 export function bookingPriceVnd(b: Booking): number {
   const hours = (new Date(b.endTime).getTime() - new Date(b.startTime).getTime()) / 3_600_000;
-  return Math.round(Number(b.tutorProfile.hourlyRate) * hours);
+  return Math.round(Number(bookingRate(b)) * hours);
+}
+
+/** Trả được sau khi gia sư xác nhận, kể cả khi buổi đã được đánh dấu hoàn thành. */
+export function canPay(b: Booking): boolean {
+  return (b.status === "CONFIRMED" || b.status === "COMPLETED") && (b.payment?.status ?? "PENDING") === "PENDING";
 }
 
 export const DAY_LABELS_VI = [

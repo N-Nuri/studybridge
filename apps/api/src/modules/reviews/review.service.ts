@@ -11,7 +11,7 @@ export async function createReview(studentId: string, bookingId: string, input: 
     where: { id: bookingId },
     include: { tutorProfile: true, review: true, student: { select: { fullName: true } } },
   });
-  if (!booking) throw new AppError(404, "Booking not found");
+  if (!booking) throw new AppError(404, "Không tìm thấy lịch học");
   if (booking.studentId !== studentId) throw new AppError(403, "Đây không phải lịch học của bạn");
   if (booking.status !== "COMPLETED") {
     throw new AppError(400, "Chỉ đánh giá được buổi học đã hoàn thành");
@@ -67,7 +67,7 @@ export async function getRatingSummaries(tutorProfileIds: string[]): Promise<Map
 
 export async function listTutorReviews(tutorProfileId: string, limit = 50) {
   const tutor = await prisma.tutorProfile.findUnique({ where: { id: tutorProfileId } });
-  if (!tutor) throw new AppError(404, "Tutor not found");
+  if (!tutor) throw new AppError(404, "Không tìm thấy gia sư");
 
   const [reviews, summaries] = await Promise.all([
     prisma.review.findMany({

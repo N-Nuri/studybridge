@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { apiFetch } from "./api";
 import { disconnectSocket } from "./socket";
+import { readTokens, writeTokens, SESSION_EXPIRED_EVENT, Tokens } from "./session";
 
 export type Role = "STUDENT" | "TUTOR" | "ADMIN";
 
@@ -12,8 +13,6 @@ export type AuthUser = {
   fullName: string;
   role: Role;
 };
-
-type Tokens = { accessToken: string; refreshToken: string };
 
 type AuthContextValue = {
   user: AuthUser | null;
@@ -25,22 +24,6 @@ type AuthContextValue = {
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-
-const STORAGE_KEY = "studybridge_tokens";
-
-function readTokens(): Tokens | null {
-  if (typeof window === "undefined") return null;
-  const raw = window.localStorage.getItem(STORAGE_KEY);
-  return raw ? (JSON.parse(raw) as Tokens) : null;
-}
-
-function writeTokens(tokens: Tokens | null) {
-  if (tokens) {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
-  } else {
-    window.localStorage.removeItem(STORAGE_KEY);
-  }
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -56,7 +39,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     apiFetch<{ user: { userId: string; role: Role } }>("/api/auth/me", {
       accessToken: tokens.accessToken,
     })
-      .then(() => setAccessToken(tokens.accessToken))
+      // Token cũ có thể vừa được gia hạn ngay trong lần gọi này
+      .then(() => setAccessToken(readTokens()?.accessToken ?? tokens.accessToken))
       .catch(() => {
         // Token hết hạn hoặc tài khoản bị khoá: xoá cả user đã cache, không chỉ token,
         // nếu không giao diện vẫn hiển thị như đang đăng nhập.
@@ -68,6 +52,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const cachedUser = window.localStorage.getItem("studybridge_user");
     if (cachedUser) setUser(JSON.parse(cachedUser));
+  }, []);
+
+  useEffect(() => {
+    function onExpired() {
+      setUser(null);
+      setAccessToken(null);
+      disconnectSocket();
+    }
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
   }, []);
 
   async function register(input: { email: string; password: string; fullName: string; role: "STUDENT" | "TUTOR" }) {

@@ -9,7 +9,7 @@ async function assertParticipantAndGetBooking(userId: string, bookingId: string)
     where: { id: bookingId },
     include: { tutorProfile: true },
   });
-  if (!booking) throw new AppError(404, "Booking not found");
+  if (!booking) throw new AppError(404, "Không tìm thấy lịch học");
   const isParticipant = booking.studentId === userId || booking.tutorProfile.userId === userId;
   if (!isParticipant) throw new AppError(403, "Bạn không liên quan tới booking này");
   return booking;

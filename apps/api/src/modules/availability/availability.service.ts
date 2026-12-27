@@ -5,7 +5,7 @@ import { CreateAvailabilityInput } from "./availability.validation";
 async function getOwnTutorProfileOrThrow(userId: string) {
   const profile = await prisma.tutorProfile.findUnique({ where: { userId } });
   if (!profile) {
-    throw new AppError(404, "You have not created a tutor profile yet");
+    throw new AppError(404, "Bạn chưa tạo hồ sơ gia sư");
   }
   return profile;
 }
@@ -51,7 +51,7 @@ export async function deleteMine(userId: string, availabilityId: string) {
   const slot = await prisma.availability.findUnique({ where: { id: availabilityId } });
 
   if (!slot || slot.tutorProfileId !== profile.id) {
-    throw new AppError(404, "Availability slot not found");
+    throw new AppError(404, "Không tìm thấy khung giờ");
   }
 
   await prisma.availability.delete({ where: { id: availabilityId } });

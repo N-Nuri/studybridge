@@ -33,7 +33,7 @@ export async function vnpayReturnHandler(req: Request, res: Response) {
   const outcome = await paymentService.applyVnpayResult(req.query);
 
   if (outcome.kind === "applied" || outcome.kind === "already-processed") {
-    const state = outcome.success ? "success" : "failed";
+    const state = outcome.kind === "applied" && outcome.refunded ? "refunded" : outcome.success ? "success" : "failed";
     return res.redirect(`${web}/bookings/${outcome.bookingId}?payment=${state}`);
   }
   res.redirect(`${web}/bookings?payment=invalid`);

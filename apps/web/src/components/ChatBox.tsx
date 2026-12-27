@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { getSocket } from "@/lib/socket";
 import { ChatMessage } from "@/lib/types";
@@ -14,6 +14,7 @@ export function ChatBox({ bookingId }: { bookingId: string }) {
   const [input, setInput] = useState("");
   const [otherTyping, setOtherTyping] = useState(false);
   const [joined, setJoined] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const typingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -28,7 +29,10 @@ export function ChatBox({ bookingId }: { bookingId: string }) {
     if (!accessToken) return;
     const socket = getSocket(accessToken);
 
-    socket.emit("chat:join", { bookingId }, (res: { ok: boolean }) => setJoined(res.ok));
+    const join = () => socket.emit("chat:join", { bookingId }, (res: { ok: boolean }) => setJoined(res.ok));
+    join();
+    // Sau khi mất mạng hoặc server khởi động lại, kết nối mới chưa ở trong phòng nào
+    socket.on("connect", join);
 
     function onMessage({ message }: { message: ChatMessage }) {
       if (message.bookingId !== bookingId) return;
@@ -45,6 +49,7 @@ export function ChatBox({ bookingId }: { bookingId: string }) {
 
     return () => {
       socket.emit("chat:leave", { bookingId });
+      socket.off("connect", join);
       socket.off("chat:message", onMessage);
       socket.off("chat:typing", onTyping);
     };
@@ -70,12 +75,19 @@ export function ChatBox({ bookingId }: { bookingId: string }) {
     if (!accessToken || !input.trim()) return;
     const content = input.trim();
     setInput("");
-    const res = await apiFetch<{ message: ChatMessage }>(`/api/bookings/${bookingId}/messages`, {
-      method: "POST",
-      accessToken,
-      body: JSON.stringify({ content }),
-    });
-    setMessages((prev) => (prev.some((m) => m.id === res.message.id) ? prev : [...prev, res.message]));
+    setSendError(null);
+    try {
+      const res = await apiFetch<{ message: ChatMessage }>(`/api/bookings/${bookingId}/messages`, {
+        method: "POST",
+        accessToken,
+        body: JSON.stringify({ content }),
+      });
+      setMessages((prev) => (prev.some((m) => m.id === res.message.id) ? prev : [...prev, res.message]));
+    } catch (err) {
+      // Trả lại nội dung để người dùng không phải gõ lại
+      setInput(content);
+      setSendError(err instanceof ApiError ? err.message : "Không gửi được tin nhắn");
+    }
   }
 
   return (
@@ -100,6 +112,8 @@ export function ChatBox({ bookingId }: { bookingId: string }) {
         {otherTyping && <p className="text-xs italic text-slate-400">Đang nhập...</p>}
         <div ref={bottomRef} />
       </div>
+      {sendError && <p className="px-3 pb-1 text-xs text-red-600">{sendError}</p>}
+
       <form onSubmit={send} className="flex gap-2 border-t border-slate-100 p-2">
         <input
           value={input}

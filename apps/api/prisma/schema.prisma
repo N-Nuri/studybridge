@@ -101,6 +101,8 @@ model Booking {
   status         BookingStatus @default(PENDING)
   startTime      DateTime      @map("start_time") @db.Timestamptz(3)
   endTime        DateTime      @map("end_time") @db.Timestamptz(3)
+  // Giá mỗi giờ chốt lúc đặt, để gia sư đổi giá sau này không làm đổi lịch đã đặt.
+  hourlyRate     Decimal?      @map("hourly_rate") @db.Decimal(10, 2)
   createdAt      DateTime      @default(now()) @map("created_at")
 
   student      User         @relation("StudentBookings", fields: [studentId], references: [id])

@@ -15,14 +15,14 @@ declare global {
 export function authenticate(req: Request, _res: Response, next: NextFunction) {
   const header = req.headers.authorization;
   if (!header?.startsWith("Bearer ")) {
-    return next(new AppError(401, "Missing or invalid Authorization header"));
+    return next(new AppError(401, "Bạn cần đăng nhập"));
   }
 
   let payload: TokenPayload;
   try {
     payload = verifyAccessToken(header.slice("Bearer ".length));
   } catch {
-    return next(new AppError(401, "Invalid or expired access token"));
+    return next(new AppError(401, "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại"));
   }
 
   // JWT vẫn hợp lệ tới khi hết hạn dù admin vừa khoá tài khoản — nên mỗi request phải hỏi lại DB
@@ -30,7 +30,7 @@ export function authenticate(req: Request, _res: Response, next: NextFunction) {
   prisma.user
     .findUnique({ where: { id: payload.userId }, select: { isActive: true } })
     .then((user) => {
-      if (!user) return next(new AppError(401, "User no longer exists"));
+      if (!user) return next(new AppError(401, "Tài khoản không còn tồn tại"));
       if (!user.isActive) return next(new AppError(403, "Tài khoản của bạn đã bị khoá"));
       req.user = payload;
       next();
@@ -41,10 +41,10 @@ export function authenticate(req: Request, _res: Response, next: NextFunction) {
 export function authorize(...allowedRoles: TokenPayload["role"][]) {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!req.user) {
-      throw new AppError(401, "Not authenticated");
+      throw new AppError(401, "Bạn cần đăng nhập");
     }
     if (!allowedRoles.includes(req.user.role)) {
-      throw new AppError(403, "You do not have permission to perform this action");
+      throw new AppError(403, "Bạn không có quyền thực hiện thao tác này");
     }
     next();
   };

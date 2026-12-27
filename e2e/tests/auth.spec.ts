@@ -19,7 +19,7 @@ test("đăng nhập sai mật khẩu hiện lỗi và ở lại trang đăng nh�
   await page.locator('input[name="password"]').fill("sai-mat-khau");
   await page.getByRole("button", { name: "Đăng nhập" }).click();
 
-  await expect(page.getByText("Invalid email or password")).toBeVisible();
+  await expect(page.getByText("Email hoặc mật khẩu không đúng")).toBeVisible();
   await expect(page).toHaveURL(/\/login/);
 });
 

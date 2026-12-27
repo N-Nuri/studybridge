@@ -7,6 +7,12 @@ import { setIo } from "./io";
 
 type SocketUser = { userId: string; role: "STUDENT" | "TUTOR" | "ADMIN" };
 
+/** Dữ liệu client gửi lên là tuỳ ý: thiếu hay sai kiểu mà đọc thẳng thì lỗi ném ra làm dừng cả tiến trình. */
+function bookingIdOf(payload: unknown): string | null {
+  const id = (payload as { bookingId?: unknown } | null | undefined)?.bookingId;
+  return typeof id === "string" ? id : null;
+}
+
 async function isBookingParticipant(bookingId: string, userId: string): Promise<boolean> {
   const booking = await prisma.booking.findUnique({
     where: { id: bookingId },
@@ -46,20 +52,33 @@ export function createSocketServer(httpServer: HttpServer): Server {
     // đây là cách notifyUser() nhắm đúng người mà không cần biết socket id cụ thể.
     socket.join(`user:${user.userId}`);
 
-    socket.on("chat:join", async ({ bookingId }: { bookingId: string }, ack?: (res: unknown) => void) => {
-      const allowed = await isBookingParticipant(bookingId, user.userId);
-      if (!allowed) {
-        return ack?.({ ok: false, error: "Not a participant of this booking" });
+    socket.on("chat:join", async (payload: unknown, ack?: unknown) => {
+      const reply = (res: unknown) => {
+        if (typeof ack === "function") ack(res);
+      };
+      try {
+        const bookingId = bookingIdOf(payload);
+        if (!bookingId || !(await isBookingParticipant(bookingId, user.userId))) {
+          return reply({ ok: false, error: "Not a participant of this booking" });
+        }
+        socket.join(`booking:${bookingId}`);
+        reply({ ok: true });
+      } catch (err) {
+        console.error(err);
+        reply({ ok: false, error: "Could not join the chat" });
       }
-      socket.join(`booking:${bookingId}`);
-      ack?.({ ok: true });
     });
 
-    socket.on("chat:leave", ({ bookingId }: { bookingId: string }) => {
-      socket.leave(`booking:${bookingId}`);
+    socket.on("chat:leave", (payload: unknown) => {
+      const bookingId = bookingIdOf(payload);
+      if (bookingId) socket.leave(`booking:${bookingId}`);
     });
 
-    socket.on("chat:typing", ({ bookingId, isTyping }: { bookingId: string; isTyping: boolean }) => {
+    socket.on("chat:typing", (payload: unknown) => {
+      const bookingId = bookingIdOf(payload);
+      // Chỉ người đã vào phòng (đã kiểm tra là người trong lịch) mới phát được trạng thái đang nhập.
+      if (!bookingId || !socket.rooms.has(`booking:${bookingId}`)) return;
+      const isTyping = (payload as { isTyping?: unknown }).isTyping === true;
       socket.to(`booking:${bookingId}`).emit("chat:typing", { userId: user.userId, isTyping });
     });
   });

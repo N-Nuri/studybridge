@@ -22,7 +22,7 @@ export async function upsertMyProfile(userId: string, input: UpsertProfileInput)
     where: { id: { in: input.subjectIds } },
   });
   if (subjects.length !== input.subjectIds.length) {
-    throw new AppError(400, "One or more subjectIds do not exist");
+    throw new AppError(400, "Môn học đã chọn không tồn tại");
   }
 
   return prisma.$transaction(async (tx) => {
@@ -50,7 +50,7 @@ export async function getMyProfile(userId: string) {
     select: publicProfileSelect,
   });
   if (!profile) {
-    throw new AppError(404, "You have not created a tutor profile yet");
+    throw new AppError(404, "Bạn chưa tạo hồ sơ gia sư");
   }
   return (await withRatings([profile]))[0];
 }
@@ -61,7 +61,7 @@ export async function getTutorById(id: string) {
     select: publicProfileSelect,
   });
   if (!profile) {
-    throw new AppError(404, "Tutor not found");
+    throw new AppError(404, "Không tìm thấy gia sư");
   }
   return (await withRatings([profile]))[0];
 }

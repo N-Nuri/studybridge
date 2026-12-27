@@ -13,7 +13,7 @@ export async function getInvoicePdf(userId: string, bookingId: string) {
       tutorProfile: { include: { user: { select: { fullName: true } } } },
     },
   });
-  if (!booking) throw new AppError(404, "Booking not found");
+  if (!booking) throw new AppError(404, "Không tìm thấy lịch học");
 
   const isParticipant = booking.studentId === userId || booking.tutorProfile.userId === userId;
   if (!isParticipant) throw new AppError(403, "Bạn không liên quan tới booking này");
@@ -34,7 +34,7 @@ export async function getInvoicePdf(userId: string, bookingId: string) {
     subjectName: booking.subject.name,
     start: booking.startTime,
     end: booking.endTime,
-    hourlyRate: Number(booking.tutorProfile.hourlyRate),
+    hourlyRate: Number(booking.hourlyRate ?? booking.tutorProfile.hourlyRate),
     amount: Number(payment.amount),
     vnpayTxnNo: payment.providerTxnNo,
   });

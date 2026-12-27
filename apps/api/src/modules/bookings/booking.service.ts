@@ -1,5 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../lib/AppError";
+import { withLock } from "../../lib/keyedLock";
 import { toVnWallClock } from "../../lib/timezone";
 import { notifyUser } from "../../realtime/notify";
 import { refundIfPaid } from "../payments/payment.service";
@@ -48,7 +49,7 @@ export async function createBooking(studentId: string, input: CreateBookingInput
     include: { tutorSubjects: true, user: { select: { isActive: true } } },
   });
   if (!tutorProfile) {
-    throw new AppError(404, "Tutor not found");
+    throw new AppError(404, "Không tìm thấy gia sư");
   }
   if (!tutorProfile.user.isActive) {
     throw new AppError(400, "Gia sư này hiện không nhận lịch");
@@ -63,21 +64,25 @@ export async function createBooking(studentId: string, input: CreateBookingInput
   }
 
   await assertWithinTutorAvailability(tutorProfile.id, start, end);
-  await assertNoConflict(tutorProfile.id, start, end);
 
-  const booking = await prisma.booking.create({
-    data: {
-      studentId,
-      tutorProfileId: tutorProfile.id,
-      subjectId: input.subjectId,
-      startTime: start,
-      endTime: end,
-    },
-    include: {
-      subject: true,
-      tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
-      student: { select: { id: true, fullName: true } },
-    },
+  // Kiểm tra trùng giờ và tạo lịch phải đi liền nhau, không để yêu cầu khác chen vào giữa.
+  const booking = await withLock(`tutor:${tutorProfile.id}`, async () => {
+    await assertNoConflict(tutorProfile.id, start, end);
+    return prisma.booking.create({
+      data: {
+        studentId,
+        tutorProfileId: tutorProfile.id,
+        subjectId: input.subjectId,
+        startTime: start,
+        endTime: end,
+        hourlyRate: tutorProfile.hourlyRate,
+      },
+      include: {
+        subject: true,
+        tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
+        student: { select: { id: true, fullName: true } },
+      },
+    });
   });
 
   notifyUser(tutorProfile.userId, {
@@ -120,11 +125,16 @@ async function getBookingOrThrow(bookingId: string) {
     where: { id: bookingId },
     include: { tutorProfile: true },
   });
-  if (!booking) throw new AppError(404, "Booking not found");
+  if (!booking) throw new AppError(404, "Không tìm thấy lịch học");
   return booking;
 }
 
-export async function confirmBooking(tutorUserId: string, bookingId: string) {
+// Xác nhận, hoàn thành, huỷ và ghi nhận thanh toán của cùng một lịch chạy lần lượt.
+export function confirmBooking(tutorUserId: string, bookingId: string) {
+  return withLock(`booking:${bookingId}`, () => confirm(tutorUserId, bookingId));
+}
+
+async function confirm(tutorUserId: string, bookingId: string) {
   const booking = await getBookingOrThrow(bookingId);
   if (booking.tutorProfile.userId !== tutorUserId) {
     throw new AppError(403, "Đây không phải lịch dạy của bạn");
@@ -145,7 +155,11 @@ export async function confirmBooking(tutorUserId: string, bookingId: string) {
   return updated;
 }
 
-export async function completeBooking(tutorUserId: string, bookingId: string) {
+export function completeBooking(tutorUserId: string, bookingId: string) {
+  return withLock(`booking:${bookingId}`, () => complete(tutorUserId, bookingId));
+}
+
+async function complete(tutorUserId: string, bookingId: string) {
   const booking = await getBookingOrThrow(bookingId);
   if (booking.tutorProfile.userId !== tutorUserId) {
     throw new AppError(403, "Đây không phải lịch dạy của bạn");
@@ -169,7 +183,11 @@ export async function completeBooking(tutorUserId: string, bookingId: string) {
   return updated;
 }
 
-export async function cancelBooking(userId: string, bookingId: string) {
+export function cancelBooking(userId: string, bookingId: string, options: { byAdmin?: boolean } = {}) {
+  return withLock(`booking:${bookingId}`, () => cancel(userId, bookingId, options.byAdmin ?? false));
+}
+
+async function cancel(userId: string, bookingId: string, byAdmin: boolean) {
   const booking = await getBookingOrThrow(bookingId);
   const isStudent = booking.studentId === userId;
   const isTutor = booking.tutorProfile.userId === userId;
@@ -179,6 +197,11 @@ export async function cancelBooking(userId: string, bookingId: string) {
   if (booking.status === "COMPLETED" || booking.status === "CANCELLED") {
     throw new AppError(400, `Không thể huỷ booking đang ở trạng thái ${booking.status}`);
   }
+  // Buổi đã bắt đầu mà học viên tự huỷ được thì học xong vẫn lấy lại được tiền. Gia sư (hoặc admin) vẫn huỷ được.
+  if (isStudent && !byAdmin && booking.status === "CONFIRMED" && booking.startTime <= new Date()) {
+    throw new AppError(400, "Buổi học đã bắt đầu nên bạn không thể tự huỷ. Hãy nhắn gia sư nếu buổi học không diễn ra.");
+  }
+
   // Hoàn tiền trước khi đổi trạng thái: hoàn tiền lỗi thì lịch vẫn giữ nguyên, tiền không bị "mắc kẹt".
   await refundIfPaid(bookingId, userId);
   const updated = await prisma.booking.update({

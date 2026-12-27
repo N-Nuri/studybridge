@@ -94,7 +94,8 @@ export default function TutorProfilePage() {
           <input
             type="number"
             required
-            min={0}
+            min={10000}
+            max={10000000}
             value={hourlyRate}
             onChange={(e) => setHourlyRate(e.target.value)}
             className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"

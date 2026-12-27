@@ -91,7 +91,7 @@ export type DeactivationReport = {
 
 export async function setUserActive(adminId: string, targetId: string, isActive: boolean) {
   const target = await prisma.user.findUnique({ where: { id: targetId } });
-  if (!target) throw new AppError(404, "User not found");
+  if (!target) throw new AppError(404, "Không tìm thấy người dùng");
   if (target.id === adminId) throw new AppError(400, "Bạn không thể tự khoá chính mình");
   if (target.role === "ADMIN") throw new AppError(400, "Không thể khoá tài khoản quản trị viên khác");
 
@@ -109,7 +109,7 @@ export async function setUserActive(adminId: string, targetId: string, isActive:
     });
     for (const booking of open) {
       try {
-        await cancelBooking(targetId, booking.id);
+        await cancelBooking(targetId, booking.id, { byAdmin: true });
         report.cancelledBookings += 1;
       } catch (err) {
         report.failedBookings.push({

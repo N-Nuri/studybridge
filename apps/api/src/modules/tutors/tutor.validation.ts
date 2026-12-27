@@ -1,9 +1,13 @@
 import { z } from "zod";
 
 export const upsertProfileSchema = z.object({
-  bio: z.string().max(1000).optional(),
-  hourlyRate: z.coerce.number().positive("Hourly rate must be greater than 0"),
-  subjectIds: z.array(z.string().uuid()).min(1, "Select at least one subject"),
+  bio: z.string().trim().max(1000, "Giới thiệu tối đa 1000 ký tự").optional(),
+  // Trần để không tràn cột số trong database; sàn để buổi ngắn nhất vẫn đạt mức tối thiểu của cổng thanh toán.
+  hourlyRate: z.coerce
+    .number()
+    .min(10_000, "Giá mỗi giờ tối thiểu 10.000đ")
+    .max(10_000_000, "Giá mỗi giờ tối đa 10.000.000đ"),
+  subjectIds: z.array(z.string().uuid()).min(1, "Chọn ít nhất một môn học"),
 });
 
 export const searchTutorsSchema = z.object({
