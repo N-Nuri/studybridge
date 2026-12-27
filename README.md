@@ -4,6 +4,15 @@ Nền tảng đặt lịch học 1-kèm-1 giữa học viên và gia sư. Dự �
 
 ![Tìm gia sư](docs/screenshots/02-tim-gia-su.png)
 
+## Dùng thử
+
+Bản chạy công khai: https://n-nuri-studybridge-web.onrender.com (gói miễn phí, lần mở đầu có thể mất khoảng một phút).
+
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Học viên | `hocvien1@studybridge.demo` | `teststudybridge@123` |
+| Gia sư | `quochuy@studybridge.demo` | `teststudybridge@123` |
+
 ## Tính năng chính
 
 | Nhóm | Nội dung |
@@ -80,8 +89,8 @@ npm run dev:web                 # http://localhost:3000
 ## Kiểm thử
 
 ```bash
-npm run test:api                # 84 test Jest + supertest trên PostgreSQL thật
-npm run test:e2e                # 8 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
+npm run test:api                # 89 test Jest + supertest trên PostgreSQL thật
+npm run test:e2e                # 10 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
 ```
 
 E2E dùng Microsoft Edge có sẵn (trên CI là Google Chrome), không tải trình duyệt riêng. Có thể đổi bằng biến `E2E_BROWSER`.

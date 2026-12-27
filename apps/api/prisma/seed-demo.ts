@@ -43,7 +43,12 @@ export async function seedDemo(password: string) {
     return;
   }
   if (await prisma.user.findUnique({ where: { email: email(tutors[0].key) } })) {
-    console.log("Demo data already present, skipping");
+    console.log("Demo data already present, syncing demo passwords");
+    // Như tài khoản admin: biến môi trường là nguồn đúng, đổi DEMO_PASSWORD thì lần khởi động sau áp dụng.
+    await prisma.user.updateMany({
+      where: { email: { in: [...tutors, ...students].map((u) => email(u.key)) } },
+      data: { passwordHash: await bcrypt.hash(password, 10) },
+    });
     await repairDemoPayments(); // sửa dữ liệu demo đã tạo từ bản cũ
     return;
   }
