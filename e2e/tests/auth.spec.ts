@@ -47,3 +47,22 @@ test("form đăng ký báo lỗi ngay trên trình duyệt khi dữ liệu chưa
   await expect(page.getByText("Mật khẩu tối thiểu 8 ký tự")).toBeVisible();
   await expect(page).toHaveURL(/\/register/);
 });
+
+test("trang tổng quan hiện vai trò bằng tiếng Việt, không lộ thông tin kỹ thuật", async ({ page, request }) => {
+  const email = uniqueEmail("overview");
+  const res = await request.post(`${API}/api/auth/register`, {
+    data: { email, password: PASSWORD, fullName: "Người xem tổng quan", role: "STUDENT" },
+  });
+  expect(res.status()).toBe(201);
+  await loginViaUi(page, email, PASSWORD);
+
+  const main = page.locator("main");
+  await expect(main.getByRole("heading", { name: "Xin chào, Người xem tổng quan" })).toBeVisible();
+  const shown = await main.innerText();
+  console.log(`input: tài khoản STUDENT | expected: "Học viên", không có User ID / API | actual: ${shown.replace(/\n+/g, " / ")}`);
+
+  await expect(main.getByText("Học viên", { exact: true })).toBeVisible();
+  await expect(main).not.toContainText("STUDENT");
+  await expect(main).not.toContainText("User ID");
+  await expect(main).not.toContainText("/api/");
+});

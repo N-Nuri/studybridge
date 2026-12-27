@@ -2,7 +2,9 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/lib/auth-context";
+import { useAuth, type Role } from "@/lib/auth-context";
+
+const ROLE_LABELS: Record<Role, string> = { STUDENT: "Học viên", TUTOR: "Gia sư", ADMIN: "Quản trị viên" };
 
 export default function DashboardPage() {
   const { user, isLoading } = useAuth();
@@ -25,14 +27,8 @@ export default function DashboardPage() {
         <dt className="text-slate-500">Email</dt>
         <dd>{user.email}</dd>
         <dt className="text-slate-500">Vai trò</dt>
-        <dd>{user.role}</dd>
-        <dt className="text-slate-500">User ID</dt>
-        <dd className="font-mono text-xs">{user.id}</dd>
+        <dd>{ROLE_LABELS[user.role]}</dd>
       </dl>
-      <p className="text-sm text-slate-400">
-        Trang này chỉ xem được khi đã đăng nhập — dữ liệu lấy từ token lưu trong trình duyệt, xác thực qua{" "}
-        <code>GET /api/auth/me</code>.
-      </p>
     </div>
   );
 }
