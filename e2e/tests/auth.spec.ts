@@ -66,3 +66,27 @@ test("trang tổng quan hiện vai trò bằng tiếng Việt, không lộ thôn
   await expect(main).not.toContainText("User ID");
   await expect(main).not.toContainText("/api/");
 });
+
+test("thanh menu hiện vai trò bằng tiếng Việt", async ({ page, request }) => {
+  const email = uniqueEmail("nav");
+  const res = await request.post(`${API}/api/auth/register`, {
+    data: { email, password: PASSWORD, fullName: "Người xem menu", role: "STUDENT" },
+  });
+  expect(res.status()).toBe(201);
+  await loginViaUi(page, email, PASSWORD);
+
+  const nav = page.locator("header nav");
+  await expect(nav).toContainText("Người xem menu");
+  console.log(`input: tài khoản STUDENT | expected: "Người xem menu · Học viên" | actual: ${(await nav.innerText()).replace(/\n+/g, " / ")}`);
+  await expect(nav).toContainText("Người xem menu · Học viên");
+  await expect(nav).not.toContainText("STUDENT");
+});
+
+test("đường dẫn không tồn tại hiện trang báo lỗi tiếng Việt", async ({ page }) => {
+  const res = await page.goto("/khong-co-trang-nay");
+  const shown = await page.locator("main").innerText();
+  console.log(`input: /khong-co-trang-nay | expected: 404, "Không tìm thấy trang" | actual: ${res?.status()}, ${shown.replace(/\n+/g, " / ")}`);
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Không tìm thấy trang" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Về trang chủ" })).toBeVisible();
+});

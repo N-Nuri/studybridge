@@ -3,12 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAuth } from "@/lib/auth-context";
+import { ROLE_LABELS, useAuth } from "@/lib/auth-context";
 import { apiFetch, ApiError } from "@/lib/api";
 import { AdminUser } from "@/lib/types";
 
 const PAGE_SIZE = 10;
-const ROLE_LABELS: Record<AdminUser["role"], string> = { STUDENT: "Học viên", TUTOR: "Gia sư", ADMIN: "Quản trị" };
 
 type Page = { users: AdminUser[]; total: number; page: number; pageSize: number };
 type LockResult = { cancelledBookings: number; failedBookings: { bookingId: string; reason: string }[] };
@@ -96,16 +95,16 @@ export default function AdminUsersPage() {
         className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-4"
       >
         <div className="flex-1">
-          <label className="block text-xs font-medium text-slate-500">Tìm theo tên hoặc email</label>
-          <input
+          <label htmlFor="users-query" className="block text-xs font-medium text-slate-500">Tìm theo tên hoặc email</label>
+          <input id="users-query"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Vai trò</label>
-          <select
+          <label htmlFor="users-role" className="block text-xs font-medium text-slate-500">Vai trò</label>
+          <select id="users-role"
             value={role}
             onChange={(e) => {
               setRole(e.target.value);

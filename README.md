@@ -89,8 +89,8 @@ npm run dev:web                 # http://localhost:3000
 ## Kiểm thử
 
 ```bash
-npm run test:api                # 106 test Jest + supertest trên PostgreSQL thật
-npm run test:e2e                # 15 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
+npm run test:api                # 110 test Jest + supertest trên PostgreSQL thật
+npm run test:e2e                # 20 test Playwright qua trình duyệt thật (tự bật API + web nếu chưa chạy)
 ```
 
 E2E dùng Microsoft Edge có sẵn (trên CI là Google Chrome), không tải trình duyệt riêng. Có thể đổi bằng biến `E2E_BROWSER`.

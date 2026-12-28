@@ -6,6 +6,7 @@ import { disconnectSocket } from "./socket";
 import { readTokens, writeTokens, SESSION_EXPIRED_EVENT, Tokens } from "./session";
 
 export type Role = "STUDENT" | "TUTOR" | "ADMIN";
+export const ROLE_LABELS: Record<Role, string> = { STUDENT: "Học viên", TUTOR: "Gia sư", ADMIN: "Quản trị" };
 
 export type AuthUser = {
   id: string;

@@ -79,8 +79,8 @@ export default function TutorProfilePage() {
 
       <form onSubmit={submit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700">Giới thiệu bản thân</label>
-          <textarea
+          <label htmlFor="profile-bio" className="block text-sm font-medium text-slate-700">Giới thiệu bản thân</label>
+          <textarea id="profile-bio"
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             rows={4}
@@ -90,8 +90,8 @@ export default function TutorProfilePage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700">Giá mỗi giờ (đ)</label>
-          <input
+          <label htmlFor="profile-rate" className="block text-sm font-medium text-slate-700">Giá mỗi giờ (đ)</label>
+          <input id="profile-rate"
             type="number"
             required
             min={10000}

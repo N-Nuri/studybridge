@@ -57,8 +57,8 @@ export default function TutorSearchPage() {
         className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-4"
       >
         <div>
-          <label className="block text-xs font-medium text-slate-500">Môn học</label>
-          <select
+          <label htmlFor="search-subject" className="block text-xs font-medium text-slate-500">Môn học</label>
+          <select id="search-subject"
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
             className="mt-1 rounded-md border border-slate-300 px-3 py-1.5 text-sm"
@@ -72,8 +72,8 @@ export default function TutorSearchPage() {
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Giá từ (đ/giờ)</label>
-          <input
+          <label htmlFor="search-min-price" className="block text-xs font-medium text-slate-500">Giá từ (đ/giờ)</label>
+          <input id="search-min-price"
             type="number"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
@@ -81,8 +81,8 @@ export default function TutorSearchPage() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Đến</label>
-          <input
+          <label htmlFor="search-max-price" className="block text-xs font-medium text-slate-500">Đến</label>
+          <input id="search-max-price"
             type="number"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
@@ -90,8 +90,8 @@ export default function TutorSearchPage() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Điểm tối thiểu</label>
-          <select
+          <label htmlFor="search-min-rating" className="block text-xs font-medium text-slate-500">Điểm tối thiểu</label>
+          <select id="search-min-rating"
             value={minRating}
             onChange={(e) => setMinRating(e.target.value)}
             className="mt-1 rounded-md border border-slate-300 px-3 py-1.5 text-sm"

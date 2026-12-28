@@ -147,8 +147,8 @@ function SlotBookingForm({
     <form onSubmit={submit} className="mt-3 space-y-3 border-t border-slate-100 pt-3">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-slate-500">Môn học</label>
-          <select
+          <label htmlFor="booking-subject" className="block text-xs font-medium text-slate-500">Môn học</label>
+          <select id="booking-subject"
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
             className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
@@ -161,22 +161,22 @@ function SlotBookingForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Ngày</label>
-          <select
+          <label htmlFor="booking-date" className="block text-xs font-medium text-slate-500">Ngày</label>
+          <select id="booking-date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
             className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
           >
             {dates.map((d) => (
               <option key={d} value={d}>
-                {d}
+                {d.split("-").reverse().join("/")}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Giờ bắt đầu</label>
-          <select
+          <label htmlFor="booking-start" className="block text-xs font-medium text-slate-500">Giờ bắt đầu</label>
+          <select id="booking-start"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
             className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
@@ -189,8 +189,8 @@ function SlotBookingForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Thời lượng</label>
-          <select
+          <label htmlFor="booking-duration" className="block text-xs font-medium text-slate-500">Thời lượng</label>
+          <select id="booking-duration"
             value={duration}
             onChange={(e) => setDuration(Number(e.target.value))}
             className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"

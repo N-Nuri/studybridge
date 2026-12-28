@@ -65,8 +65,8 @@ export default function AvailabilityPage() {
 
       <form onSubmit={addSlot} className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-4">
         <div>
-          <label className="block text-xs font-medium text-slate-500">Thứ</label>
-          <select
+          <label htmlFor="slot-day" className="block text-xs font-medium text-slate-500">Thứ</label>
+          <select id="slot-day"
             value={dayOfWeek}
             onChange={(e) => setDayOfWeek(Number(e.target.value))}
             className="mt-1 rounded-md border border-slate-300 px-3 py-1.5 text-sm"
@@ -79,8 +79,8 @@ export default function AvailabilityPage() {
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Từ</label>
-          <input
+          <label htmlFor="slot-start" className="block text-xs font-medium text-slate-500">Từ</label>
+          <input id="slot-start"
             type="time"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
@@ -88,8 +88,8 @@ export default function AvailabilityPage() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500">Đến</label>
-          <input
+          <label htmlFor="slot-end" className="block text-xs font-medium text-slate-500">Đến</label>
+          <input id="slot-end"
             type="time"
             value={endTime}
             onChange={(e) => setEndTime(e.target.value)}

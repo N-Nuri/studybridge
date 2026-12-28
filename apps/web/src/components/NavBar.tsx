@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useAuth } from "@/lib/auth-context";
+import { ROLE_LABELS, useAuth } from "@/lib/auth-context";
 import { NotificationBell } from "./NotificationBell";
 
 export function NavBar() {
@@ -20,7 +20,7 @@ export function NavBar() {
           {isLoading ? null : user ? (
             <>
               <span className="max-w-[14rem] truncate text-slate-500">
-                {user.fullName} · {user.role}
+                {user.fullName} · {ROLE_LABELS[user.role]}
               </span>
               {user.role === "ADMIN" ? (
                 <Link href="/admin" className="text-slate-700 hover:text-slate-900">

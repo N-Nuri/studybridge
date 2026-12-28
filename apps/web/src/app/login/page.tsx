@@ -43,8 +43,8 @@ export default function LoginPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700">Email</label>
-          <input
+          <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">Email</label>
+          <input id="login-email"
             type="email"
             {...register("email")}
             className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
@@ -53,8 +53,8 @@ export default function LoginPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700">Mật khẩu</label>
-          <input
+          <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">Mật khẩu</label>
+          <input id="login-password"
             type="password"
             {...register("password")}
             className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
