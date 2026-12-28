@@ -40,6 +40,16 @@ async function assertNoConflict(tutorProfileId: string, start: Date, end: Date) 
   }
 }
 
+async function assertStudentFree(studentId: string, start: Date, end: Date) {
+  // Một người không thể học 1-kèm-1 với hai gia sư cùng lúc.
+  const conflict = await prisma.booking.findFirst({
+    where: { studentId, status: { in: ["PENDING", "CONFIRMED"] }, startTime: { lt: end }, endTime: { gt: start } },
+  });
+  if (conflict) {
+    throw new AppError(409, "Bạn đã có lịch học khác trong khung giờ này");
+  }
+}
+
 export async function createBooking(studentId: string, input: CreateBookingInput) {
   const start = new Date(input.startTime);
   const end = new Date(input.endTime);
@@ -66,24 +76,28 @@ export async function createBooking(studentId: string, input: CreateBookingInput
   await assertWithinTutorAvailability(tutorProfile.id, start, end);
 
   // Kiểm tra trùng giờ và tạo lịch phải đi liền nhau, không để yêu cầu khác chen vào giữa.
-  const booking = await withLock(`tutor:${tutorProfile.id}`, async () => {
-    await assertNoConflict(tutorProfile.id, start, end);
-    return prisma.booking.create({
-      data: {
-        studentId,
-        tutorProfileId: tutorProfile.id,
-        subjectId: input.subjectId,
-        startTime: start,
-        endTime: end,
-        hourlyRate: tutorProfile.hourlyRate,
-      },
-      include: {
-        subject: true,
-        tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
-        student: { select: { id: true, fullName: true } },
-      },
-    });
-  });
+  // Khoá theo học viên trước rồi mới tới gia sư: mọi yêu cầu lấy khoá cùng một thứ tự nên không chờ lẫn nhau.
+  const booking = await withLock(`student:${studentId}`, () =>
+    withLock(`tutor:${tutorProfile.id}`, async () => {
+      await assertNoConflict(tutorProfile.id, start, end);
+      await assertStudentFree(studentId, start, end);
+      return prisma.booking.create({
+        data: {
+          studentId,
+          tutorProfileId: tutorProfile.id,
+          subjectId: input.subjectId,
+          startTime: start,
+          endTime: end,
+          hourlyRate: tutorProfile.hourlyRate,
+        },
+        include: {
+          subject: true,
+          tutorProfile: { include: { user: { select: { id: true, fullName: true } } } },
+          student: { select: { id: true, fullName: true } },
+        },
+      });
+    }),
+  );
 
   notifyUser(tutorProfile.userId, {
     type: "booking:created",

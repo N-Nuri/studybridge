@@ -56,8 +56,9 @@ export async function getMyProfile(userId: string) {
 }
 
 export async function getTutorById(id: string) {
-  const profile = await prisma.tutorProfile.findUnique({
-    where: { id },
+  // Gia sư bị khoá không còn hiện trong tìm kiếm, nên mở thẳng đường dẫn cũng phải coi như không có.
+  const profile = await prisma.tutorProfile.findFirst({
+    where: { id, user: { isActive: true } },
     select: publicProfileSelect,
   });
   if (!profile) {

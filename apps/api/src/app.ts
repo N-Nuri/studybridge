@@ -21,7 +21,15 @@ export function createApp() {
 
   app.use(helmet());
   app.use(cors({ origin: getWebOrigins() }));
-  app.use(express.json());
+  // Postgres không lưu được ký tự NUL: chặn ngay từ đầu để trả 400 thay vì lỗi 500 lúc ghi.
+  app.use(
+    express.json({
+      reviver: (_key, value) => {
+        if (typeof value === "string" && value.includes("\u0000")) throw new SyntaxError("NUL character");
+        return value;
+      },
+    }),
+  );
 
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
   if (isRateLimitEnabled()) app.use("/api/auth", authRateLimiter());

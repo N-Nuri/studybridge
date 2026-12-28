@@ -66,7 +66,7 @@ export async function getRatingSummaries(tutorProfileIds: string[]): Promise<Map
 }
 
 export async function listTutorReviews(tutorProfileId: string, limit = 50) {
-  const tutor = await prisma.tutorProfile.findUnique({ where: { id: tutorProfileId } });
+  const tutor = await prisma.tutorProfile.findFirst({ where: { id: tutorProfileId, user: { isActive: true } } });
   if (!tutor) throw new AppError(404, "Không tìm thấy gia sư");
 
   const [reviews, summaries] = await Promise.all([

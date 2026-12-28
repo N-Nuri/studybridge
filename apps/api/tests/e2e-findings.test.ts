@@ -24,6 +24,7 @@ const emails = {
   other: "test.find.other@studybridge.dev",
   mixed: "test.find.mixed@studybridge.dev",
   blank: "test.find.blank@studybridge.dev",
+  tutor2: "test.find.tutor2@studybridge.dev",
 };
 const PASSWORD = "Password-123";
 let adminId: string, tutorId: string, studentId: string, otherId: string, profileId: string, subjectId: string;
@@ -347,5 +348,54 @@ describe("socket", () => {
     await wait();
     show("người ngoài gõ", { stranger: emails.other }, [], received);
     expect(received).toEqual([]);
+  });
+});
+
+describe("lỗi tìm được khi thử tay (29/12)", () => {
+  let tutor2Id: string, profile2Id: string;
+
+  beforeAll(async () => {
+    const passwordHash = await bcrypt.hash(PASSWORD, 10);
+    tutor2Id = (await prisma.user.create({ data: { email: emails.tutor2, passwordHash, fullName: "Gia sư thứ hai", role: "TUTOR" } })).id;
+    profile2Id = (await prisma.tutorProfile.create({ data: { userId: tutor2Id, hourlyRate: 150000 } })).id;
+    await prisma.tutorSubject.create({ data: { tutorProfileId: profile2Id, subjectId } });
+    await prisma.availability.createMany({
+      data: [0, 1, 2, 3, 4, 5, 6].map((dayOfWeek) => ({ tutorProfileId: profile2Id, dayOfWeek, startTime: "00:00", endTime: "23:59" })),
+    });
+  });
+
+  const bookWith = (tutorProfileId: string, slot: { startTime: string; endTime: string }) =>
+    outcome(bookingService.createBooking(studentId, { tutorProfileId, subjectId, ...slot }));
+
+  it("học viên không đặt được hai gia sư trong cùng một giờ", async () => {
+    const slot = futureSlot();
+    const first = await bookWith(profileId, slot);
+    const second = await bookWith(profile2Id, slot);
+    show("một học viên, hai gia sư, cùng giờ", slot, ["ok", "Bạn đã có lịch học khác trong khung giờ này"], [first, second]);
+    expect([first, second]).toEqual(["ok", "Bạn đã có lịch học khác trong khung giờ này"]);
+  });
+
+  it("gửi hai yêu cầu cùng lúc cũng chỉ tạo được một lịch", async () => {
+    const slot = futureSlot();
+    await Promise.all(Array.from({ length: 4 }, () => prisma.$queryRaw`SELECT pg_sleep(0.05)::text`));
+    const results = await Promise.all([bookWith(profileId, slot), bookWith(profile2Id, slot)]);
+    const created = results.filter((r) => r === "ok").length;
+    show("hai gia sư, gửi cùng lúc", slot, 1, created);
+    expect(created).toBe(1);
+  });
+
+  it("ký tự NUL trong dữ liệu gửi lên bị từ chối bằng 400, không phải lỗi máy chủ", async () => {
+    const body = { email: "test.find.nul@studybridge.dev", password: PASSWORD, fullName: "a\u0000b", role: "STUDENT" };
+    const res = await request(app).post("/api/auth/register").send(body);
+    show("tên chứa ký tự NUL", { fullName: body.fullName }, 400, res.status);
+    expect(res.status).toBe(400);
+  });
+
+  it("hồ sơ của gia sư đã bị khóa không mở được nữa", async () => {
+    await prisma.user.update({ where: { id: tutor2Id }, data: { isActive: false } });
+    const profile = await request(app).get(`/api/tutors/${profile2Id}`);
+    const reviews = await request(app).get(`/api/tutors/${profile2Id}/reviews`);
+    show("xem gia sư bị khóa", { profile2Id }, [404, 404], [profile.status, reviews.status]);
+    expect([profile.status, reviews.status]).toEqual([404, 404]);
   });
 });
