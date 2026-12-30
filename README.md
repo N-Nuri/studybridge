@@ -12,6 +12,7 @@ Bản chạy công khai: https://n-nuri-studybridge-web.onrender.com (gói miễ
 |---|---|---|
 | Học viên | `hocvien1@studybridge.demo` | `teststudybridge@123` |
 | Gia sư | `quochuy@studybridge.demo` | `teststudybridge@123` |
+| Quản trị | `admin@studybridge.dev` | `Admin-Dev-2026!` |
 
 ## Tính năng chính
 
